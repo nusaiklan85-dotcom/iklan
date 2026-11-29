@@ -1,0 +1,2919 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NusaIklan.id — Iklan Baris Gratis &amp; Direktori Jual Beli Terpercaya Indonesia</title>
+  <meta name="description" id="meta-description" content="Pasang iklan baris gratis untuk properti, mobil, motor, jasa, elektronik, dan alat usaha di seluruh Indonesia. Jangkau ribuan pembeli langsung via WhatsApp." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" id="canonical-link" href="https://nusaiklan.id/" />
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            trust: {
+              DEFAULT: '#1E40AF',
+              dark: '#1E3A8A',
+              light: '#EFF6FF',
+            },
+            wa: {
+              DEFAULT: '#059669',
+              dark: '#047857',
+              light: '#ECFDF5',
+            },
+            gold: {
+              DEFAULT: '#D97706',
+              dark: '#B45309',
+              light: '#FFFBEB',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons & Supabase Client via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- Live JSON-LD Schema.org -->
+  <script type="application/ld+json" id="page-json-ld">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "NusaIklan.id",
+      "url": "https://nusaiklan.id/",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://nusaiklan.id/cari?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+  </script>
+
+  <style>
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    input[type="range"] { accent-color: #1E40AF; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased overflow-x-hidden selection:bg-blue-800 selection:text-white">
+
+  <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ==================== HEADER & NAVIGASI UTAMA ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between gap-3 py-3 md:py-3.5">
+        <!-- Logo & Tagline -->
+        <button type="button" onclick="switchTab('explore')" class="flex items-center gap-2.5 text-left group shrink-0">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-800 to-indigo-900 flex items-center justify-center text-white shadow-md shadow-blue-900/20 group-hover:scale-105 transition-transform">
+            <i data-lucide="megaphone" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900">Nusa<span class="text-blue-800">Iklan</span>.id</span>
+              <span class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">ID</span>
+            </div>
+            <p class="text-[11px] text-slate-500 hidden sm:block leading-none mt-0.5">Iklan Baris Gratis &amp; Direktori Terpercaya</p>
+          </div>
+        </button>
+
+        <!-- Kolom Pencarian Cepat (Desktop) -->
+        <div class="hidden md:flex flex-1 max-w-md mx-4">
+          <div class="relative w-full">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input
+              type="text"
+              id="search-input-desktop"
+              oninput="handleSearch(this.value)"
+              placeholder="Cari rumah, mobil, jasa, mesin, atau kota..."
+              class="w-full pl-10 pr-9 py-2 text-sm bg-slate-100 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-800/30 focus:border-blue-800 transition-all"
+            />
+            <button
+              type="button"
+              id="clear-search-desktop"
+              onclick="clearSearch()"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1"
+              title="Hapus pencarian"
+            >
+              <i data-lucide="x" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Tombol CTA Pasang Iklan -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onclick="openPostModal('free')"
+            class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2.5 rounded-xl bg-blue-800 hover:bg-blue-900 text-white text-xs sm:text-sm font-semibold shadow-md shadow-blue-900/20 transition-all active:scale-95"
+          >
+            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+            <span>Pasang Iklan Gratis</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Kolom Pencarian Cepat (Mobile) -->
+      <div class="md:hidden pb-2.5">
+        <div class="relative w-full">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input
+            type="text"
+            id="search-input-mobile"
+            oninput="handleSearch(this.value)"
+            placeholder="Cari iklan, kategori, atau kota..."
+            class="w-full pl-10 pr-9 py-2 text-sm bg-slate-100 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-800/30 focus:border-blue-800"
+          />
+          <button
+            type="button"
+            id="clear-search-mobile"
+            onclick="clearSearch()"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1"
+          >
+            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menu Tab Navigasi -->
+      <nav aria-label="Navigasi Utama" class="flex items-center justify-between gap-2 overflow-x-auto no-scrollbar border-t border-slate-100 py-1.5">
+        <div class="flex items-center gap-1 sm:gap-2">
+          <button
+            type="button"
+            id="nav-tab-explore"
+            onclick="switchTab('explore')"
+            class="nav-tab-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors bg-blue-50 text-blue-800"
+          >
+            <i data-lucide="compass" class="w-4 h-4"></i>
+            <span>Jelajah Iklan</span>
+          </button>
+
+          <button
+            type="button"
+            id="nav-tab-myads"
+            onclick="switchTab('myads')"
+            class="nav-tab-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 whitespace-nowrap transition-colors"
+          >
+            <i data-lucide="folder-heart" class="w-4 h-4"></i>
+            <span>Iklan Saya</span>
+            <span id="my-ads-badge" class="px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-slate-200 text-slate-700">0</span>
+          </button>
+
+          <!-- Tab Khusus Pemilik Website (Muncul setelah Login Admin Supabase) -->
+          <button
+            type="button"
+            id="nav-tab-admin"
+            onclick="switchTab('admin')"
+            class="hidden nav-tab-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 whitespace-nowrap transition-colors"
+          >
+            <i data-lucide="shield-check" class="w-4 h-4 text-amber-600"></i>
+            <span>Panel Pemilik</span>
+          </button>
+        </div>
+
+        <span id="db-status-pill" class="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-500 px-2.5 py-1 rounded-full bg-slate-100">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span id="db-status-text">Online</span>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: JELAJAH IKLAN (HALAMAN UTAMA PUBLIK)                         -->
+    <!-- =================================================================== -->
+    <section id="view-explore" class="space-y-6">
+
+      <!-- Banner Utama -->
+      <div class="rounded-2xl bg-gradient-to-r from-blue-900 via-blue-800 to-indigo-900 text-white p-5 sm:p-6 shadow-lg relative overflow-hidden">
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div class="max-w-2xl">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 text-amber-300 text-xs font-semibold mb-2.5">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+              <span>Gratis Pasang Iklan • Langsung Terhubung ke WhatsApp Pembeli</span>
+            </div>
+            <h1 class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight leading-snug">
+              Jual Lebih Cepat &amp; Jangkau Ribuan Pembeli Lokal di Seluruh Indonesia
+            </h1>
+            <p class="text-blue-100 text-xs sm:text-sm mt-1.5 leading-relaxed">
+              Pasang iklan baris gratis dalam 30 detik, atau aktifkan fitur <strong>Sundul &amp; Sorot</strong> agar iklan Anda tampil di posisi teratas halaman utama.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <button
+              type="button"
+              onclick="openPostModal('free')"
+              class="px-4 py-2.5 rounded-xl bg-white text-blue-900 hover:bg-blue-50 font-bold text-xs sm:text-sm shadow transition-all"
+            >
+              Mulai Pasang Gratis
+            </button>
+            <button
+              type="button"
+              onclick="openPostModal('highlight')"
+              class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm shadow inline-flex items-center gap-1.5 transition-all"
+            >
+              <i data-lucide="zap" class="w-4 h-4"></i>
+              <span>Pasang Iklan Sorot</span>
+            </button>
+          </div>
+        </div>
+        <div class="absolute -right-10 -bottom-12 w-56 h-56 rounded-full bg-white/5 pointer-events-none"></div>
+      </div>
+
+      <!-- Panel Filter Kategori, Kota, & Urutan -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3.5">
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="category-filters"></div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-slate-100">
+          <div class="flex flex-wrap items-center gap-2">
+            <label for="city-filter" class="text-xs font-semibold text-slate-500 inline-flex items-center gap-1">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-blue-800"></i>
+              <span>Lokasi:</span>
+            </label>
+            <select
+              id="city-filter"
+              onchange="setCityFilter(this.value)"
+              class="text-xs sm:text-sm font-medium bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-800/30 focus:border-blue-800"
+            >
+              <option value="Semua Kota">Semua Kota di Indonesia</option>
+              <option value="Jakarta">Jakarta</option>
+              <option value="Bandung">Bandung</option>
+              <option value="Surabaya">Surabaya</option>
+              <option value="Yogyakarta">Yogyakarta</option>
+              <option value="Bali">Bali</option>
+              <option value="Medan">Medan</option>
+              <option value="Makassar">Makassar</option>
+              <option value="Semarang">Semarang</option>
+            </select>
+
+            <span id="results-counter" class="text-xs text-slate-500 ml-1">Memuat iklan aktif...</span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <label for="sort-filter" class="text-xs font-semibold text-slate-500 inline-flex items-center gap-1 shrink-0">
+              <i data-lucide="arrow-up-down" class="w-3.5 h-3.5 text-blue-800"></i>
+              <span>Urutkan:</span>
+            </label>
+            <select
+              id="sort-filter"
+              onchange="setSortFilter(this.value)"
+              class="w-full sm:w-auto text-xs sm:text-sm font-medium bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-800/30 focus:border-blue-800"
+            >
+              <option value="relevant">Paling Relevan (Disorot Dulu)</option>
+              <option value="newest">Terbaru Ditambahkan</option>
+              <option value="price-asc">Harga Terendah</option>
+              <option value="price-desc">Harga Tertinggi</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bagian 1: IKLAN PILIHAN (SPOTLIGHT / BERBAYAR) -->
+      <div id="spotlight-section" class="rounded-2xl bg-gradient-to-b from-amber-50/90 to-white border-2 border-amber-300/80 p-4 sm:p-5 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-lg bg-amber-500 text-white flex items-center justify-center shadow-sm">
+              <i data-lucide="crown" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Iklan Pilihan (Spotlight)</h2>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-100 text-amber-800 border border-amber-300">Prioritas Utama</span>
+              </div>
+              <p class="text-xs text-slate-600">Iklan terverifikasi &amp; disorot dengan jangkauan lebih tinggi</p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onclick="openPostModal('pro')"
+            class="self-start sm:self-auto text-xs font-bold text-amber-700 hover:text-amber-800 inline-flex items-center gap-1 bg-amber-100/80 hover:bg-amber-200/70 px-3 py-1.5 rounded-lg transition-colors"
+          >
+            <span>Pasang di Spotlight</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+
+        <div id="spotlight-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </div>
+
+      <!-- Slot Banner Sponsor / Google AdSense -->
+      <div class="rounded-2xl bg-white border border-dashed border-slate-300 p-4 sm:p-5 shadow-sm relative overflow-hidden">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+          <div class="flex items-start sm:items-center gap-3.5">
+            <div class="w-12 h-12 rounded-xl bg-blue-50 border border-blue-200 text-blue-800 flex items-center justify-center shrink-0">
+              <i data-lucide="megaphone" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-slate-200 text-slate-700">Slot Banner Sponsor</span>
+                <span class="text-xs font-semibold text-emerald-700">• Jangkauan Pembeli Aktif Setiap Hari</span>
+              </div>
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">
+                Promosikan Brand, Properti, Leasing, atau Toko Anda di Halaman Utama!
+              </h3>
+              <p class="text-xs text-slate-500 mt-0.5">
+                Tampil eksklusif di tengah ribuan pencari properti, otomotif, jasa, dan pelaku UMKM.
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 w-full md:w-auto justify-end shrink-0">
+            <button
+              type="button"
+              onclick="openSponsorModal()"
+              class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 shadow-sm transition-all"
+            >
+              <i data-lucide="badge-dollar-sign" class="w-4 h-4 text-amber-400"></i>
+              <span>Pasang Banner di Sini</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bagian 2: SEMUA DAFTAR IKLAN TERBARU & STANDAR -->
+      <div>
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Daftar Iklan Baris Terbaru</h2>
+            <p class="text-xs text-slate-500">Klik kartu iklan untuk melihat spesifikasi lengkap &amp; kontak WhatsApp langsung</p>
+          </div>
+        </div>
+
+        <div id="listings-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center">
+          <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+            <i data-lucide="search-x" class="w-7 h-7"></i>
+          </div>
+          <h3 class="text-base font-bold text-slate-900">Tidak ada iklan yang cocok</h3>
+          <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto mt-1">
+            Coba ubah kata kunci pencarian, pilih kategori lain, atau tampilkan semua kota di Indonesia.
+          </p>
+          <button
+            type="button"
+            onclick="resetAllFilters()"
+            class="mt-4 px-4 py-2 rounded-xl bg-blue-800 hover:bg-blue-900 text-white text-xs font-semibold"
+          >
+            Reset Semua Filter
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: IKLAN SAYA (PENGIKLAN PUBLIK)                                -->
+    <!-- =================================================================== -->
+    <section id="view-myads" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Iklan Saya</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Kelola iklan yang Anda pasang dari perangkat ini dan tingkatkan posisi tayang agar lebih cepat terjual.</p>
+        </div>
+        <button
+          type="button"
+          onclick="openPostModal('free')"
+          class="px-4 py-2.5 rounded-xl bg-blue-800 hover:bg-blue-900 text-white text-xs font-semibold inline-flex items-center gap-1.5 shadow-sm self-start sm:self-auto"
+        >
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span>Pasang Iklan Baru</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4" id="myads-kpi-cards"></div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-4 sm:p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Daftar Iklan Anda</h3>
+            <p class="text-xs text-slate-500">Klik tombol <strong>Sundul / Sorot</strong> atau <strong>Juragan Pro</strong> untuk pembayaran otomatis via DOKU (QRIS, Virtual Account, e-Wallet) — status aktif seketika setelah lunas.</p>
+          </div>
+        </div>
+        <div id="my-ads-list" class="divide-y divide-slate-100"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: PANEL PEMILIK / ADMIN (TERPROTEKSI SUPABASE AUTH)            -->
+    <!-- =================================================================== -->
+    <section id="view-admin" class="hidden space-y-6">
+      <!-- Header Admin -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-900 text-white p-5 rounded-2xl shadow-md">
+        <div>
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold mb-1">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+            <span>Mode Pemilik Website Aktif</span>
+          </div>
+          <h2 class="text-lg sm:text-xl font-extrabold">Moderasi Iklan, Performa &amp; Proyeksi Bisnis</h2>
+          <p class="text-xs text-slate-300 mt-0.5">Kelola semua iklan tayang, aktifkan paket berbayar pengiklan, atau pantau simulasi pendapatan.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onclick="seedSampleAdsToDatabase()"
+            class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold inline-flex items-center gap-1.5"
+          >
+            <i data-lucide="database" class="w-3.5 h-3.5 text-amber-400"></i>
+            <span>Isi Data Contoh</span>
+          </button>
+          <button
+            type="button"
+            onclick="lockAdminPanel()"
+            class="px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold inline-flex items-center gap-1.5"
+          >
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+            <span>Keluar &amp; Kunci Panel</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Keseluruhan Platform -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4" id="admin-kpi-cards"></div>
+
+      <!-- Daftar Moderasi Semua Iklan -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-4 sm:p-5 border-b border-slate-100">
+          <h3 class="text-base font-bold text-slate-900">Moderasi Semua Iklan Aktif</h3>
+          <p class="text-xs text-slate-500">Aktifkan status <strong>DISOROT</strong> / <strong>JURAGAN PRO</strong> secara manual jika diperlukan, atau hapus iklan spam.</p>
+        </div>
+        <div id="admin-all-ads-list" class="divide-y divide-slate-100"></div>
+      </div>
+
+      <!-- Kalkulator Simulasi Keuntungan Pemilik Website -->
+      <div class="bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white rounded-2xl p-5 sm:p-7 shadow-xl">
+        <div class="pb-5 border-b border-white/10">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold mb-2">
+            <i data-lucide="calculator" class="w-3.5 h-3.5"></i>
+            <span>Simulasi Bisnis Pemilik Platform</span>
+          </div>
+          <h3 class="text-lg sm:text-xl font-extrabold">Kalkulator Potensi Pendapatan Website Iklan Baris</h3>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1">
+            Geser parameter trafik dan konversi di bawah untuk menghitung estimasi omzet bulanan dari <strong>Paket Sundul</strong>, <strong>Google AdSense</strong>, dan <strong>Afiliasi Kredit</strong>.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-6">
+          <div class="lg:col-span-7 space-y-5">
+            <div class="bg-white/5 rounded-xl p-4 border border-white/10">
+              <div class="flex justify-between items-center mb-2">
+                <label for="sim-visitors" class="text-xs sm:text-sm font-semibold text-slate-200">Pengunjung Unik Harian</label>
+                <span id="sim-visitors-val" class="text-sm font-extrabold text-amber-400">15.000 / hari</span>
+              </div>
+              <input type="range" id="sim-visitors" min="1000" max="100000" step="1000" value="15000" oninput="updateProfitSimulator()" class="w-full cursor-pointer" />
+            </div>
+
+            <div class="bg-white/5 rounded-xl p-4 border border-white/10">
+              <div class="flex justify-between items-center mb-2">
+                <label for="sim-upgrade-rate" class="text-xs sm:text-sm font-semibold text-slate-200">Persentase Pengiklan Beli Paket Sundul / Pro</label>
+                <span id="sim-upgrade-rate-val" class="text-sm font-extrabold text-amber-400">4.5%</span>
+              </div>
+              <input type="range" id="sim-upgrade-rate" min="1" max="15" step="0.5" value="4.5" oninput="updateProfitSimulator()" class="w-full cursor-pointer" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="bg-white/5 rounded-xl p-4 border border-white/10">
+                <div class="flex justify-between items-center mb-2">
+                  <label for="sim-price" class="text-xs font-semibold text-slate-200">Rata-rata Paket Sorot</label>
+                  <span id="sim-price-val" class="text-xs sm:text-sm font-extrabold text-amber-400">Rp 35.000</span>
+                </div>
+                <input type="range" id="sim-price" min="15000" max="100000" step="5000" value="35000" oninput="updateProfitSimulator()" class="w-full cursor-pointer" />
+              </div>
+
+              <div class="bg-white/5 rounded-xl p-4 border border-white/10">
+                <div class="flex justify-between items-center mb-2">
+                  <label for="sim-rpm" class="text-xs font-semibold text-slate-200">RPM AdSense / Banner</label>
+                  <span id="sim-rpm-val" class="text-xs sm:text-sm font-extrabold text-emerald-400">Rp 12.000</span>
+                </div>
+                <input type="range" id="sim-rpm" min="5000" max="40000" step="1000" value="12000" oninput="updateProfitSimulator()" class="w-full cursor-pointer" />
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bg-white text-slate-900 rounded-2xl p-5 flex flex-col justify-between shadow-lg">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Estimasi Pendapatan Kotor / Bulan</span>
+              <div id="sim-total-revenue" class="text-2xl sm:text-3xl font-extrabold text-blue-900 mt-1">Rp 45.675.000</div>
+              <p id="sim-monthly-stats" class="text-xs text-slate-500 mt-1"></p>
+
+              <div class="space-y-3 mt-5 pt-4 border-t border-slate-100">
+                <div>
+                  <div class="flex justify-between text-xs font-semibold mb-1">
+                    <span class="text-slate-700">Paket Sundul &amp; Juragan Pro</span>
+                    <span id="sim-rev-boost" class="font-bold text-slate-900"></span>
+                  </div>
+                  <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                    <div id="bar-rev-boost" class="h-full bg-amber-500 rounded-full" style="width: 47%"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs font-semibold mb-1">
+                    <span class="text-slate-700">Google AdSense &amp; Banner Sponsor</span>
+                    <span id="sim-rev-ads" class="font-bold text-slate-900"></span>
+                  </div>
+                  <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                    <div id="bar-rev-ads" class="h-full bg-blue-800 rounded-full" style="width: 41%"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs font-semibold mb-1">
+                    <span class="text-slate-700">Komisi Leads KPR &amp; Leasing</span>
+                    <span id="sim-rev-aff" class="font-bold text-slate-900"></span>
+                  </div>
+                  <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                    <div id="bar-rev-aff" class="h-full bg-emerald-600 rounded-full" style="width: 12%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inspektor SEO & JSON-LD -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Generator Live SEO &amp; JSON-LD Schema.org</h3>
+            <p class="text-xs text-slate-500">Pratinjau tampilan hasil pencarian Google dan kode struktur data untuk setiap iklan.</p>
+          </div>
+          <select
+            id="seo-ad-selector"
+            onchange="renderSeoInspector(this.value)"
+            class="w-full md:w-80 text-xs sm:text-sm font-medium bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-800"
+          ></select>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-6 p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div id="serp-breadcrumb" class="text-[11px] text-slate-500 truncate"></div>
+            <h4 id="serp-title" class="text-base font-medium text-[#1a0dab] leading-snug"></h4>
+            <div id="serp-rich-meta" class="text-xs text-emerald-700 font-medium"></div>
+            <p id="serp-description" class="text-xs text-slate-600 leading-relaxed"></p>
+            <div id="seo-canonical-url" class="mt-2 p-2 rounded bg-slate-900 text-emerald-400 font-mono text-[11px] break-all"></div>
+          </div>
+          <div class="lg:col-span-6 bg-slate-900 text-slate-100 rounded-xl p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-amber-400">JSON-LD Schema.org</span>
+              <button type="button" onclick="copySchemaCode()" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-xs font-semibold">Salin Kode</button>
+            </div>
+            <pre id="seo-json-ld-output" class="text-[11px] font-mono text-sky-300 overflow-x-auto max-h-48"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-white border-t border-slate-200 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-lg font-extrabold text-slate-900">Nusa<span class="text-blue-800">Iklan</span>.id</span>
+            <span class="text-xs px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold">Portal Iklan Baris Terpercaya</span>
+          </div>
+          <p class="text-xs text-slate-500 mt-1 max-w-lg">
+            Direktori iklan baris gratis &amp; marketplace lokal Indonesia. Menghubungkan penjual dan pembeli secara langsung, cepat, dan aman.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-4 text-xs font-semibold text-slate-600">
+          <button type="button" onclick="switchTab('explore')" class="hover:text-blue-800">Jelajah Iklan</button>
+          <button type="button" onclick="switchTab('myads')" class="hover:text-blue-800">Iklan Saya</button>
+          <button type="button" onclick="openSponsorModal()" class="hover:text-blue-800">Pasang Banner Sponsor</button>
+          <button type="button" onclick="openAdminModal()" class="text-slate-400 hover:text-slate-700 inline-flex items-center gap-1">
+            <i data-lucide="lock" class="w-3 h-3"></i>
+            <span>Panel Pemilik</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =================================================================== -->
+  <!-- MODAL 1: DETAIL IKLAN & LINK LANGSUNG WHATSAPP                      -->
+  <!-- =================================================================== -->
+  <div id="detail-modal" onclick="handleBackdropClick(event, closeDetailModal)" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm overflow-y-auto p-3 sm:p-6">
+    <div class="min-h-full flex items-center justify-center modal-backdrop-target">
+      <div class="bg-white w-full max-w-4xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-4">
+        <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-100 bg-slate-50/80">
+          <div class="flex items-center gap-2 text-xs text-slate-500 truncate" id="detail-breadcrumb">
+            <span>NusaIklan.id</span>
+          </div>
+          <button
+            type="button"
+            onclick="closeDetailModal()"
+            class="p-2 rounded-xl hover:bg-slate-200/70 text-slate-500 hover:text-slate-800 transition-colors"
+            aria-label="Tutup detail iklan"
+          >
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+        <div id="detail-modal-body" class="p-5 sm:p-6 max-h-[82vh] overflow-y-auto"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- MODAL 2: PASANG IKLAN BARU                                          -->
+  <!-- =================================================================== -->
+  <div id="post-modal" onclick="handleBackdropClick(event, closePostModal)" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm overflow-y-auto p-3 sm:p-6">
+    <div class="min-h-full flex items-center justify-center modal-backdrop-target">
+      <div class="bg-white w-full max-w-3xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-4">
+        <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 bg-blue-900 text-white">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold">Pasang Iklan Baris Baru</h2>
+            <p class="text-xs text-blue-200">Tayang cepat &amp; langsung terhubung ke WhatsApp Anda</p>
+          </div>
+          <button
+            type="button"
+            onclick="closePostModal()"
+            class="p-2 rounded-xl hover:bg-white/15 text-white transition-colors"
+            aria-label="Tutup form pasang iklan"
+          >
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <form id="post-ad-form" onsubmit="submitNewAd(event)" class="p-5 sm:p-6 max-h-[82vh] overflow-y-auto space-y-5">
+          <div>
+            <label for="ad-title" class="block text-xs font-bold text-slate-700 mb-1">Judul Iklan (Gunakan Kata Kunci Jelas) *</label>
+            <input
+              type="text"
+              id="ad-title"
+              required
+              minlength="8"
+              placeholder="Contoh: Honda HR-V SE 2023 Putih Mulus Tangan Pertama Pajak Panjang"
+              class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-800/30 focus:border-blue-800"
+            />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <div>
+              <label for="ad-category" class="block text-xs font-bold text-slate-700 mb-1">Kategori *</label>
+              <select
+                id="ad-category"
+                onchange="handleCategoryPresetChange()"
+                class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-blue-800/30 focus:border-blue-800"
+              >
+                <option value="Properti">Properti</option>
+                <option value="Otomotif">Otomotif</option>
+                <option value="Jasa & Bisnis">Jasa &amp; Bisnis</option>
+                <option value="Elektronik">Elektronik</option>
+                <option value="Alat & Industri">Alat &amp; Industri</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="ad-city" class="block text-xs font-bold text-slate-700 mb-1">Kota Lokasi *</label>
+              <select
+                id="ad-city"
+                class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-blue-800/30 focus:border-blue-800"
+              >
+                <option value="Jakarta">Jakarta</option>
+                <option value="Bandung">Bandung</option>
+                <option value="Surabaya">Surabaya</option>
+                <option value="Yogyakarta">Yogyakarta</option>
+                <option value="Bali">Bali</option>
+                <option value="Medan">Medan</option>
+                <option value="Makassar">Makassar</option>
+                <option value="Semarang">Semarang</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="ad-price" class="block text-xs font-bold text-slate-700 mb-1">Harga (Rp) *</label>
+              <input
+                type="number"
+                id="ad-price"
+                required
+                min="0"
+                step="1000"
+                placeholder="Contoh: 150000000"
+                class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-800/30 focus:border-blue-800"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="ad-seller" class="block text-xs font-bold text-slate-700 mb-1">Nama Pengiklan / Usaha *</label>
+              <input
+                type="text"
+                id="ad-seller"
+                required
+                placeholder="Contoh: Ahmad / Toko Maju Jaya"
+                class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-800/30 focus:border-blue-800"
+              />
+            </div>
+            <div>
+              <label for="ad-whatsapp" class="block text-xs font-bold text-slate-700 mb-1">Nomor WhatsApp Aktif *</label>
+              <input
+                type="tel"
+                id="ad-whatsapp"
+                required
+                placeholder="Contoh: 081234567890"
+                class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-800/30 focus:border-blue-800"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="ad-description" class="block text-xs font-bold text-slate-700 mb-1">Deskripsi &amp; Spesifikasi Lengkap *</label>
+            <textarea
+              id="ad-description"
+              rows="3"
+              required
+              placeholder="Jelaskan kondisi barang/jasa, kelengkapan, lokasi detail, dan keunggulan agar pembeli yakin..."
+              class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-800/30 focus:border-blue-800"
+            ></textarea>
+          </div>
+
+          <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label class="text-xs font-bold text-slate-700">Foto Utama Iklan (Unggah dari HP/PC, Pilih Ilustrasi, atau Tempel URL)</label>
+              <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-800 hover:bg-blue-900 text-white text-[11px] font-bold shadow-sm transition-colors">
+                <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
+                <span>Unggah Foto</span>
+                <input type="file" id="ad-image-file" accept="image/*" onchange="handleLocalImageUpload(event)" class="hidden" />
+              </label>
+            </div>
+            <div id="preset-image-list" class="grid grid-cols-3 gap-2.5"></div>
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+              <input
+                type="text"
+                id="ad-image-url"
+                oninput="updateImagePreview()"
+                placeholder="Atau tempel URL foto Anda (https://...)"
+                class="flex-1 px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-blue-800"
+              />
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="text-[11px] text-slate-500">Pratinjau:</span>
+                <img id="ad-image-preview" src="" alt="Pratinjau Foto" class="w-16 h-10 rounded-lg object-cover border border-slate-300 bg-slate-200" />
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            <label class="block text-xs font-bold text-slate-700">Pilih Paket Tayang Iklan:</label>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <label class="cursor-pointer relative">
+                <input type="radio" name="ad-tier" value="free" checked onchange="handleTierChange(this.value)" class="peer sr-only" />
+                <div class="h-full p-3.5 rounded-xl border-2 border-slate-200 peer-checked:border-blue-800 peer-checked:bg-blue-50/40 transition-all">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="text-xs font-bold text-slate-700">Paket Gratis</span>
+                    <span class="text-sm font-extrabold text-slate-900">Rp 0</span>
+                  </div>
+                  <p class="text-[11px] text-slate-500 leading-relaxed">
+                    Tayang 30 hari di daftar reguler &amp; terindeks di pencarian.
+                  </p>
+                </div>
+              </label>
+
+              <label class="cursor-pointer relative">
+                <input type="radio" name="ad-tier" value="highlight" onchange="handleTierChange(this.value)" class="peer sr-only" />
+                <div class="h-full p-3.5 rounded-xl border-2 border-slate-200 peer-checked:border-amber-500 peer-checked:bg-amber-50/60 transition-all">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="text-xs font-bold text-amber-800 inline-flex items-center gap-1">
+                      <i data-lucide="zap" class="w-3.5 h-3.5"></i> Sundul / Sorot
+                    </span>
+                    <span class="text-sm font-extrabold text-amber-700">Rp 25.000</span>
+                  </div>
+                  <p class="text-[11px] text-slate-600 leading-relaxed">
+                    Badge emas <strong>DISOROT</strong>, posisi teratas di atas iklan gratis.
+                  </p>
+                </div>
+              </label>
+
+              <label class="cursor-pointer relative">
+                <input type="radio" name="ad-tier" value="pro" onchange="handleTierChange(this.value)" class="peer sr-only" />
+                <div class="h-full p-3.5 rounded-xl border-2 border-slate-200 peer-checked:border-amber-600 peer-checked:bg-amber-50 transition-all">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="text-xs font-bold text-amber-900 inline-flex items-center gap-1">
+                      <i data-lucide="crown" class="w-3.5 h-3.5"></i> Juragan Pro
+                    </span>
+                    <span class="text-sm font-extrabold text-amber-800">Rp 75.000</span>
+                  </div>
+                  <p class="text-[11px] text-slate-600 leading-relaxed">
+                    <strong>Spotlight Utama</strong> + Badge <strong>TERVERIFIKASI</strong> + Prioritas Pencarian.
+                  </p>
+                </div>
+              </label>
+            </div>
+
+            <div id="paid-tier-checkout-info" class="hidden p-3.5 rounded-xl bg-amber-50 border border-amber-300 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-lg bg-amber-500 text-white flex items-center justify-center shrink-0">
+                  <i data-lucide="credit-card" class="w-5 h-5"></i>
+                </div>
+                <div class="text-xs">
+                  <p class="font-bold text-amber-950">Pembayaran Otomatis via DOKU Checkout</p>
+                  <p class="text-amber-800">Iklan langsung disimpan &amp; Anda akan diarahkan ke halaman bayar resmi DOKU (QRIS, Virtual Account, e-Wallet, Kartu). Status aktif otomatis setelah lunas.</p>
+                </div>
+              </div>
+              <span id="checkout-total-label" class="text-sm font-extrabold text-amber-900 shrink-0">Rp 25.000</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-100">
+            <button
+              type="button"
+              onclick="closePostModal()"
+              class="px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600 text-xs sm:text-sm font-semibold"
+            >
+              Batal
+            </button>
+            <button
+              type="submit"
+              id="submit-ad-btn"
+              class="px-5 py-2.5 rounded-xl bg-blue-800 hover:bg-blue-900 text-white text-xs sm:text-sm font-bold shadow-md inline-flex items-center gap-1.5 transition-all"
+            >
+              <i data-lucide="send" class="w-4 h-4"></i>
+              <span>Tayangkan Iklan Gratis</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- MODAL 3: PENAWARAN SLOT BANNER SPONSOR                              -->
+  <!-- =================================================================== -->
+  <div id="sponsor-modal" onclick="handleBackdropClick(event, closeSponsorModal)" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm overflow-y-auto p-3 sm:p-6">
+    <div class="min-h-full flex items-center justify-center modal-backdrop-target">
+      <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+        <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 bg-slate-900 text-white">
+          <div class="flex items-center gap-2">
+            <i data-lucide="badge-dollar-sign" class="w-5 h-5 text-amber-400"></i>
+            <h3 class="text-base font-extrabold">Paket Iklan Banner Sponsor</h3>
+          </div>
+          <button type="button" onclick="closeSponsorModal()" class="p-1.5 rounded-lg hover:bg-white/15 text-white">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+        <div class="p-5 space-y-4">
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Dapatkan eksposur eksklusif di halaman utama <strong>NusaIklan.id</strong> untuk meningkatkan kesadaran merek dan konversi langsung.
+          </p>
+          <div class="space-y-2.5">
+            <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 flex justify-between items-center">
+              <div>
+                <h4 class="text-xs sm:text-sm font-bold text-slate-900">Banner Leaderboard Utama</h4>
+                <p class="text-[11px] text-slate-500">Tampil di bawah Spotlight Utama pada semua kategori</p>
+              </div>
+              <span class="text-xs sm:text-sm font-extrabold text-blue-800">Rp 1.500.000 / mgg</span>
+            </div>
+            <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 flex justify-between items-center">
+              <div>
+                <h4 class="text-xs sm:text-sm font-bold text-slate-900">Sponsor Eksklusif Kategori</h4>
+                <p class="text-[11px] text-slate-500">Banner + Widget Simulasi Pembiayaan KPR/Leasing</p>
+              </div>
+              <span class="text-xs sm:text-sm font-extrabold text-blue-800">Rp 3.500.000 / bln</span>
+            </div>
+          </div>
+          <form onsubmit="submitSponsorLead(event)" class="space-y-3 pt-2 border-t border-slate-100">
+            <input type="text" id="sponsor-company" required placeholder="Nama Perusahaan / Brand Anda" class="w-full px-3.5 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl" />
+            <input type="tel" id="sponsor-wa" required placeholder="Nomor WhatsApp PIC Marketing" class="w-full px-3.5 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl" />
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow inline-flex items-center justify-center gap-1.5">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              <span>Hubungi Admin via WhatsApp</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- MODAL 4: LOGIN PANEL PEMILIK / ADMIN (SUPABASE AUTH)                -->
+  <!-- =================================================================== -->
+  <div id="admin-modal" onclick="handleBackdropClick(event, closeAdminModal)" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm overflow-y-auto p-3 sm:p-6">
+    <div class="min-h-full flex items-center justify-center modal-backdrop-target">
+      <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl border border-slate-200 overflow-hidden p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-lg bg-slate-900 text-amber-400 flex items-center justify-center">
+              <i data-lucide="shield-check" class="w-4 h-4"></i>
+            </div>
+            <h3 class="text-base font-extrabold text-slate-900">Masuk Panel Pemilik</h3>
+          </div>
+          <button type="button" onclick="closeAdminModal()" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <p class="text-xs text-slate-500 leading-relaxed">
+          Login menggunakan akun <strong>Email &amp; Password Admin</strong> yang terdaftar di Supabase Authentication untuk mengelola iklan dan mengaktifkan paket berbayar.
+        </p>
+        <form onsubmit="verifyAdminLogin(event)" class="space-y-3">
+          <div>
+            <label for="admin-email-input" class="block text-xs font-bold text-slate-700 mb-1">Email Admin</label>
+            <input
+              type="email"
+              id="admin-email-input"
+              required
+              autocomplete="email"
+              placeholder="Masukkan email admin"
+              class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-800"
+            />
+          </div>
+          <div>
+            <label for="admin-password-input" class="block text-xs font-bold text-slate-700 mb-1">Password</label>
+            <input
+              type="password"
+              id="admin-password-input"
+              required
+              autocomplete="current-password"
+              placeholder="Masukkan password akun Supabase"
+              class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-800"
+            />
+          </div>
+          <button type="submit" id="admin-login-btn" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition-colors">
+            Masuk ke Panel Pemilik
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+  <script>
+    // =========================================================================
+    // 1. KONFIGURASI UTAMA WEBSITE
+    // =========================================================================
+    const SITE_CONFIG = {
+      siteName: 'NusaIklan.id',
+      adminEmail: 'nusaiklan85@gmail.com',
+      adminWhatsApp: '6282330429499',
+      supabaseUrl: 'https://tqzclgnqphoawbieyyev.supabase.co',
+      supabaseAnonKey: 'sb_publishable_2uUINlOppTRyND_nDwIy0w_F78cN2nh'
+    };
+
+    const DOKU_CREATE_FUNCTION_URL = `${SITE_CONFIG.supabaseUrl}/functions/v1/doku-create-payment`;
+    const DOKU_INVOICE_STORAGE_KEY = 'nusaiklan_last_invoice';
+
+    const STORAGE_KEY = 'nusaiklan_listings_v2';
+    const OWNED_IDS_KEY = 'nusaiklan_owned_ids_v2';
+    const ADMIN_SESSION_KEY = 'nusaiklan_admin_unlocked';
+
+    // Deteksi jalur dasar GitHub Pages (/nama-repositori/) atau domain kustom (/)
+    const APP_BASE_PATH = (() => {
+      if (!window.location.protocol.startsWith('http')) return '/';
+      let path = window.location.pathname.replace(/\/index\.html$/i, '/');
+      path = path.replace(/\/(iklan-saya|admin|iklan\/.*)$/, '/');
+      return path.endsWith('/') ? path : path + '/';
+    })();
+
+    const DEFAULT_SEO = {
+      title: 'NusaIklan.id — Iklan Baris Gratis & Direktori Jual Beli Terpercaya Indonesia',
+      description: 'Pasang iklan baris gratis untuk properti, mobil, motor, jasa, elektronik, dan alat usaha di seluruh Indonesia. Jangkau ribuan pembeli langsung via WhatsApp.'
+    };
+
+    const supabaseClient = (SITE_CONFIG.supabaseUrl && SITE_CONFIG.supabaseAnonKey && window.supabase)
+      ? window.supabase.createClient(SITE_CONFIG.supabaseUrl, SITE_CONFIG.supabaseAnonKey)
+      : null;
+
+    const CATEGORIES = [
+      { id: 'Semua', label: 'Semua Kategori', icon: 'layout-grid' },
+      { id: 'Properti', label: 'Properti', icon: 'home' },
+      { id: 'Otomotif', label: 'Otomotif', icon: 'car' },
+      { id: 'Jasa & Bisnis', label: 'Jasa & Bisnis', icon: 'briefcase' },
+      { id: 'Elektronik', label: 'Elektronik', icon: 'laptop' },
+      { id: 'Alat & Industri', label: 'Alat & Industri', icon: 'wrench' }
+    ];
+
+    const CATEGORY_PRESETS = {
+      'Properti': [
+        { label: 'Rumah Modern', url: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80' },
+        { label: 'Villa Kolam', url: 'https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=800&q=80' },
+        { label: 'Apartemen', url: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80' }
+      ],
+      'Otomotif': [
+        { label: 'Mobil SUV', url: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=80' },
+        { label: 'Sedan Sport', url: 'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=800&q=80' },
+        { label: 'Truk Niaga', url: 'https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=800&q=80' }
+      ],
+      'Jasa & Bisnis': [
+        { label: 'Jasa Digital', url: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80' },
+        { label: 'Renovasi', url: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=80' },
+        { label: 'Logistik', url: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80' }
+      ],
+      'Elektronik': [
+        { label: 'Laptop Pro', url: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80' },
+        { label: 'Kamera', url: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=80' },
+        { label: 'Smartphone', url: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80' }
+      ],
+      'Alat & Industri': [
+        { label: 'Mesin Kopi', url: 'https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=800&q=80' },
+        { label: 'Konstruksi', url: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80' },
+        { label: 'Mesin Bengkel', url: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=80' }
+      ]
+    };
+
+    const INITIAL_ADS = [
+      {
+        id: 101,
+        title: 'Rumah Minimalis 2 Lantai Siap Huni Dekat Stasiun MRT Lebak Bulus',
+        category: 'Properti',
+        city: 'Jakarta',
+        price: 1450000000,
+        tier: 'pro',
+        verified: true,
+        seller: 'Griya Mandiri Properti',
+        whatsapp: '6281211112222',
+        createdAt: Date.now() - 1000 * 60 * 60 * 2,
+        views: 1248,
+        waClicks: 68,
+        image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80',
+        description: 'Dijual cepat rumah baru siap huni desain tropis modern di Jakarta Selatan. Luas tanah 90m², luas bangunan 125m², 3+1 kamar tidur, 3 kamar mandi, carport 2 mobil, SHM & IMB lengkap. Bebas banjir, hanya 7 menit ke Stasiun MRT Lebak Bulus.',
+        specs: { 'Sertifikat': 'SHM - Hak Milik', 'Luas Tanah / Bangunan': '90 m² / 125 m²', 'Kamar Tidur': '3 + 1', 'Daya Listrik': '3.500 Watt' }
+      },
+      {
+        id: 102,
+        title: 'Toyota Innova Zenix Hybrid Q Modellista 2024 KM Rendah Tangan 1',
+        category: 'Otomotif',
+        city: 'Surabaya',
+        price: 545000000,
+        tier: 'pro',
+        verified: true,
+        seller: 'Kertajaya Auto Gallery',
+        whatsapp: '6281333445566',
+        createdAt: Date.now() - 1000 * 60 * 60 * 4,
+        views: 982,
+        waClicks: 52,
+        image: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=80',
+        description: 'Unit simpanan istimewa Toyota Kijang Innova Zenix 2.0 Q HV Modellista CVT TSS tahun 2024 warna putih mutiara. Kilometer baru 8.400 asli servis rutin Auto2000, bebas tabrak dan banjir.',
+        specs: { 'Tahun / Transmisi': '2024 / Automatic CVT', 'Jarak Tempuh': '8.400 km', 'Bahan Bakar': 'Hybrid', 'Pajak': 'Hidup Panjang' }
+      },
+      {
+        id: 103,
+        title: 'Jasa Pembuatan Website Toko Online, Company Profile & Optimasi SEO',
+        category: 'Jasa & Bisnis',
+        city: 'Bandung',
+        price: 2500000,
+        tier: 'highlight',
+        verified: false,
+        seller: 'Nusa Digital Studio',
+        whatsapp: '6281288997766',
+        createdAt: Date.now() - 1000 * 60 * 60 * 6,
+        views: 615,
+        waClicks: 41,
+        image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80',
+        description: 'Tingkatkan omzet bisnis Anda dengan website profesional yang cepat di HP dan mudah ditemukan di halaman pertama Google. Sudah termasuk domain .com/.id 1 tahun dan integrasi WhatsApp.',
+        specs: { 'Waktu Pengerjaan': '3 - 5 Hari Kerja', 'Termasuk Domain': 'Gratis .com / .id (1 Thn)', 'Garansi': '6 Bulan Penuh', 'Pembayaran': 'DP 50%' }
+      },
+      {
+        id: 104,
+        title: 'Villa Tropis Private Pool 3 Kamar Tidur Dekat Pantai Berawa Canggu',
+        category: 'Properti',
+        city: 'Bali',
+        price: 3850000000,
+        tier: 'highlight',
+        verified: false,
+        seller: 'Dewata Realty Bali',
+        whatsapp: '6281999887766',
+        createdAt: Date.now() - 1000 * 60 * 60 * 9,
+        views: 890,
+        waClicks: 37,
+        image: 'https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=800&q=80',
+        description: 'Investasi menguntungkan dengan tingkat okupansi sewa harian tinggi di kawasan premium Canggu, Bali. Fully furnished kayu jati pilihan, kolam renang pribadi 7x3 meter.',
+        specs: { 'Status': 'Freehold (SHM) + PBG', 'Luas Tanah / Bangunan': '220 m² / 185 m²', 'Kondisi': 'Fully Furnished', 'Potensi ROI': '11% - 14% / Tahun' }
+      },
+      {
+        id: 105,
+        title: 'Paket Mesin Kopi Espresso Komersial 2 Group + Grinder Siap Buka Cafe',
+        category: 'Alat & Industri',
+        city: 'Yogyakarta',
+        price: 28500000,
+        tier: 'free',
+        verified: false,
+        seller: 'Jogja Roastery Equipment',
+        whatsapp: '6281288997766',
+        createdAt: Date.now() - 1000 * 60 * 60 * 14,
+        views: 214,
+        waClicks: 14,
+        image: 'https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=800&q=80',
+        description: 'Dijual paket mesin kopi eks kedai pribadi pemakaian terawat. Tekanan boiler stabil 9 bar, steam wand kuat untuk latte art, bonus tamper, knock box, dan digital scale.',
+        specs: { 'Kondisi': 'Bekas Terawat (92%)', 'Kapasitas Boiler': '11 Liter', 'Daya Listrik': '2.800 Watt', 'Kelengkapan': 'Mesin + Grinder' }
+      },
+      {
+        id: 106,
+        title: 'MacBook Pro M3 Pro 14 Inch RAM 18GB SSD 512GB Space Black Resmi iBox',
+        category: 'Elektronik',
+        city: 'Jakarta',
+        price: 26900000,
+        tier: 'free',
+        verified: false,
+        seller: 'Rendra Gadget Store',
+        whatsapp: '6285712349876',
+        createdAt: Date.now() - 1000 * 60 * 60 * 18,
+        views: 345,
+        waClicks: 22,
+        image: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80',
+        description: 'MacBook Pro 14-inch Chip Apple M3 Pro warna Space Black. Battery health 99% cycle count baru 24. Lengkap dus, charger MagSafe 70W original, dan nota pembelian resmi.',
+        specs: { 'Chipset': 'Apple M3 Pro', 'Memori / Storage': '18GB / 512GB SSD', 'Battery Health': '99%', 'Garansi': 'Resmi Indonesia' }
+      }
+    ];
+
+    // =========================================================================
+    // 2. STATE APLIKASI & SINKRONISASI DATA (SUPABASE + LOCALSTORAGE)
+    // =========================================================================
+    let adsState = [];
+    let ownedAdIds = [];
+    let reportedAdIds = [];
+    let isAdminUnlocked = sessionStorage.getItem(ADMIN_SESSION_KEY) === 'true';
+    let currentTab = 'explore';
+    let filterCategory = 'Semua';
+    let filterCity = 'Semua Kota';
+    let sortBy = 'relevant';
+    let searchQuery = '';
+
+    function loadOwnedIds() {
+      try {
+        const raw = localStorage.getItem(OWNED_IDS_KEY);
+        ownedAdIds = raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        ownedAdIds = [];
+      }
+    }
+
+    function saveOwnedIds() {
+      try {
+        localStorage.setItem(OWNED_IDS_KEY, JSON.stringify(ownedAdIds));
+      } catch (e) {}
+    }
+
+    function isAdOwnedByCurrentUser(adId) {
+      return ownedAdIds.includes(Number(adId)) || ownedAdIds.includes(String(adId));
+    }
+
+    function saveAdsToLocal() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(adsState));
+      } catch (e) {}
+    }
+
+    async function loadAllAds() {
+      loadOwnedIds();
+      const statusText = document.getElementById('db-status-text');
+
+      if (supabaseClient) {
+        if (statusText) statusText.textContent = 'Cloud Sync';
+        try {
+          const { data, error } = await supabaseClient
+            .from('ads')
+            .select('*')
+            .order('created_at', { ascending: false });
+
+          if (!error && Array.isArray(data)) {
+            adsState = data.map(row => ({
+              id: row.id,
+              title: row.title,
+              category: row.category,
+              city: row.city,
+              price: Number(row.price || 0),
+              tier: row.tier || 'free',
+              verified: Boolean(row.verified),
+              seller: row.seller,
+              whatsapp: row.whatsapp,
+              createdAt: row.created_at ? new Date(row.created_at).getTime() : Date.now(),
+              views: Number(row.views || 0),
+              waClicks: Number(row.wa_clicks || 0),
+              image: row.image || getFallbackSvgUrl(row.category),
+              description: row.description || '',
+              specs: row.specs || { 'Kategori': row.category, 'Kota': row.city }
+            }));
+            saveAdsToLocal();
+            renderAll();
+            return;
+          }
+        } catch (err) {
+          console.warn('Supabase fallback ke localStorage:', err);
+        }
+      }
+
+      if (statusText) statusText.textContent = 'Aktif';
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            adsState = parsed;
+            renderAll();
+            return;
+          }
+        }
+      } catch (e) {}
+
+      adsState = JSON.parse(JSON.stringify(INITIAL_ADS));
+      saveAdsToLocal();
+      renderAll();
+    }
+
+    async function seedSampleAdsToDatabase() {
+      if (!supabaseClient) {
+        adsState = JSON.parse(JSON.stringify(INITIAL_ADS));
+        saveAdsToLocal();
+        renderAll();
+        showToast('6 iklan contoh berhasil dimuat ulang.', 'info');
+        return;
+      }
+
+      const payload = INITIAL_ADS.map(ad => ({
+        title: ad.title,
+        category: ad.category,
+        city: ad.city,
+        price: ad.price,
+        tier: ad.tier,
+        verified: ad.verified,
+        seller: ad.seller,
+        whatsapp: ad.whatsapp,
+        views: ad.views,
+        wa_clicks: ad.waClicks,
+        image: ad.image,
+        description: ad.description,
+        specs: ad.specs
+      }));
+
+      const { error } = await supabaseClient.from('ads').insert(payload);
+      if (error) {
+        showToast('Gagal mengisi data contoh: ' + error.message, 'warning');
+      } else {
+        showToast('6 iklan contoh berhasil disimpan ke database Supabase!', 'success');
+        await loadAllAds();
+      }
+    }
+
+    // =========================================================================
+    // 3. INTEGRASI PEMBAYARAN OTOMATIS DOKU CHECKOUT
+    // =========================================================================
+    function triggerUpgradeDoku(adId, tier, btnElement) {
+      const ad = adsState.find(item => String(item.id) === String(adId));
+      if (!ad) {
+        showToast('Data iklan tidak ditemukan.', 'warning');
+        return;
+      }
+      mulaiPembayaranDoku(ad.id, tier, ad.seller, ad.whatsapp, btnElement);
+    }
+
+    async function mulaiPembayaranDoku(
+      adId,
+      tier,
+      sellerName = 'Pengiklan NusaIklan',
+      whatsappNumber = '',
+      btnElement = null
+    ) {
+      if (!adId || !['highlight', 'pro'].includes(tier)) {
+        showToast('Data iklan atau paket promosi tidak valid.', 'warning');
+        return;
+      }
+
+      const originalText = btnElement ? btnElement.innerHTML : '';
+      if (btnElement) {
+        btnElement.disabled = true;
+        btnElement.innerHTML = 'Menghubungkan DOKU...';
+      }
+
+      try {
+        // Mengembalikan pembeli tepat ke direktori situs GitHub Pages (beserta nama repositori)
+        const returnUrl = new URL(APP_BASE_PATH, window.location.origin);
+        returnUrl.searchParams.set('doku_return', '1');
+
+        const payload = {
+          ad_id: Number(adId),
+          tier: tier,
+          seller: sellerName,
+          whatsapp: whatsappNumber,
+          callback_url: returnUrl.toString()
+        };
+
+        const res = await fetch(DOKU_CREATE_FUNCTION_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': SITE_CONFIG.supabaseAnonKey,
+            'Authorization': `Bearer ${SITE_CONFIG.supabaseAnonKey}`
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const resultData = await res.json();
+        if (!res.ok || !resultData?.payment_url) {
+          throw new Error(resultData?.error || 'Link pembayaran DOKU tidak diterima.');
+        }
+
+        if (resultData.invoice_number) {
+          localStorage.setItem(DOKU_INVOICE_STORAGE_KEY, resultData.invoice_number);
+        }
+
+        window.location.href = resultData.payment_url;
+      } catch (err) {
+        console.error('DOKU Payment Error:', err);
+        showToast('Gagal memulai pembayaran DOKU: ' + (err.message || err), 'warning');
+        if (btnElement) {
+          btnElement.disabled = false;
+          btnElement.innerHTML = originalText;
+        }
+      }
+    }
+
+    async function cekStatusKembaliDariDoku(attempt = 1) {
+      const urlParams = new URLSearchParams(window.location.search);
+      const isReturning = urlParams.get('doku_return') === '1';
+      const lastInvoice = localStorage.getItem(DOKU_INVOICE_STORAGE_KEY);
+
+      if (!isReturning && !lastInvoice) return;
+
+      if (isReturning) {
+        urlParams.delete('doku_return');
+        const cleanUrl =
+          window.location.pathname +
+          (urlParams.toString() ? '?' + urlParams.toString() : '') +
+          window.location.hash;
+        window.history.replaceState({}, document.title, cleanUrl);
+        switchTab('myads', false);
+      }
+
+      if (!lastInvoice || !supabaseClient) return;
+
+      try {
+        const { data: trx, error } = await supabaseClient
+          .from('transactions')
+          .select('invoice_number, status, tier, ad_id')
+          .eq('invoice_number', lastInvoice)
+          .maybeSingle();
+
+        if (error || !trx) return;
+
+        if (trx.status === 'SUCCESS') {
+          localStorage.removeItem(DOKU_INVOICE_STORAGE_KEY);
+          const namaPaket = trx.tier === 'pro' ? 'Juragan Pro Spotlight' : 'Sundul / Sorot Iklan';
+          await loadAllAds();
+          switchTab('myads', false);
+          showToast(
+            `Pembayaran berhasil (${trx.invoice_number})! Paket ${namaPaket} telah aktif otomatis pada iklan Anda.`,
+            'gold'
+          );
+        } else if (trx.status === 'PENDING') {
+          if (attempt < 4) {
+            setTimeout(() => cekStatusKembaliDariDoku(attempt + 1), 2500);
+          } else {
+            showToast(
+              `Tagihan ${trx.invoice_number} menunggu konfirmasi pembayaran. Status iklan akan aktif otomatis setelah lunas.`,
+              'info'
+            );
+          }
+        } else if (trx.status === 'FAILED' || trx.status === 'EXPIRED') {
+          localStorage.removeItem(DOKU_INVOICE_STORAGE_KEY);
+          showToast(`Transaksi ${trx.invoice_number} berstatus ${trx.status}.`, 'warning');
+        }
+      } catch (e) {
+        console.warn('Gagal memeriksa status invoice DOKU:', e);
+      }
+    }
+
+    // =========================================================================
+    // 4. UTILITAS FORMATTER, WHATSAPP HELPER, & FALLBACK SVG
+    // =========================================================================
+    function formatRupiah(num) {
+      return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
+    }
+
+    function normalizeWaNumber(rawPhone) {
+      let clean = String(rawPhone || '').replace(/[^0-9]/g, '');
+      if (clean.startsWith('0')) clean = '62' + clean.slice(1);
+      if (!clean.startsWith('62') && clean.length > 5) clean = '62' + clean;
+      return clean || SITE_CONFIG.adminWhatsApp;
+    }
+
+    function buildWhatsAppUrl(phone, text) {
+      const cleanPhone = normalizeWaNumber(phone);
+      return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(text)}`;
+    }
+
+    function formatRelativeTime(timestamp) {
+      const diffMinutes = Math.max(1, Math.floor((Date.now() - timestamp) / 60000));
+      if (diffMinutes < 60) return `${diffMinutes} menit lalu`;
+      const diffHours = Math.floor(diffMinutes / 60);
+      if (diffHours < 24) return `${diffHours} jam lalu`;
+      const diffDays = Math.floor(diffHours / 24);
+      return `${diffDays} hari lalu`;
+    }
+
+    function slugify(text) {
+      return text.toString().toLowerCase().trim()
+        .replace(/[^a-z0-9\s-]/g, '')
+        .replace(/\s+/g, '-')
+        .replace(/-+/g, '-');
+    }
+
+    function getAdRelativePath(ad) {
+      return `/iklan/${slugify(ad.city)}/${slugify(ad.category)}/${slugify(ad.title)}-${ad.id}`;
+    }
+
+    function getFallbackSvgUrl(category) {
+      const colors = {
+        'Properti': { bg: '#DBEAFE', fg: '#1E40AF', label: 'PROPERTI' },
+        'Otomotif': { bg: '#FEF3C7', fg: '#B45309', label: 'OTOMOTIF' },
+        'Jasa & Bisnis': { bg: '#D1FAE5', fg: '#047857', label: 'JASA & BISNIS' },
+        'Elektronik': { bg: '#E0E7FF', fg: '#3730A3', label: 'ELEKTRONIK' },
+        'Alat & Industri': { bg: '#F1F5F9', fg: '#334155', label: 'ALAT INDUSTRI' }
+      };
+      const theme = colors[category] || { bg: '#E2E8F0', fg: '#1E293B', label: 'IKLAN' };
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+        <rect width="800" height="450" fill="${theme.bg}"/>
+        <circle cx="400" cy="195" r="54" fill="${theme.fg}" fill-opacity="0.14"/>
+        <text x="400" y="210" font-family="Inter, sans-serif" font-size="24" font-weight="800" fill="${theme.fg}" text-anchor="middle">${theme.label}</text>
+        <text x="400" y="245" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="${theme.fg}" text-anchor="middle">NUSAIKLAN.ID</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const styles = {
+        success: 'bg-slate-900 text-white border-emerald-500',
+        gold: 'bg-amber-950 text-amber-50 border-amber-400',
+        info: 'bg-blue-950 text-white border-blue-400',
+        warning: 'bg-rose-950 text-white border-rose-500'
+      };
+      const iconNames = {
+        success: 'check-circle-2',
+        gold: 'crown',
+        info: 'info',
+        warning: 'alert-triangle'
+      };
+
+      const toastEl = document.createElement('div');
+      toastEl.className = `pointer-events-auto flex items-start gap-2.5 p-3.5 rounded-xl border-l-4 shadow-xl text-xs sm:text-sm transition-all duration-300 ${styles[type] || styles.success}`;
+      toastEl.innerHTML = `
+        <i data-lucide="${iconNames[type] || 'check-circle-2'}" class="w-4 h-4 shrink-0 mt-0.5 text-amber-400"></i>
+        <div class="flex-1 leading-snug">${message}</div>
+      `;
+      container.appendChild(toastEl);
+      if (window.lucide) lucide.createIcons();
+
+      setTimeout(() => {
+        toastEl.style.opacity = '0';
+        toastEl.style.transform = 'translateY(8px)';
+        setTimeout(() => toastEl.remove(), 300);
+      }, 4200);
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(successMsg || 'Berhasil disalin!', 'success');
+        }).catch(() => fallbackCopyText(text, successMsg));
+      } else {
+        fallbackCopyText(text, successMsg);
+      }
+    }
+
+    function fallbackCopyText(text, successMsg) {
+      const tempArea = document.createElement('textarea');
+      tempArea.value = text;
+      tempArea.style.position = 'fixed';
+      tempArea.style.left = '-9999px';
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg || 'Berhasil disalin!', 'success');
+      } catch (err) {
+        showToast('Gagal menyalin teks.', 'warning');
+      }
+      document.body.removeChild(tempArea);
+    }
+
+    function handleBackdropClick(event, closeCallback) {
+      if (event.target === event.currentTarget || event.target.classList.contains('modal-backdrop-target')) {
+        closeCallback();
+      }
+    }
+
+    // =========================================================================
+    // 5. NAVIGASI RUTE AMAN GITHUB PAGES (HASH ROUTE) & SUPABASE AUTH
+    // =========================================================================
+    function getNormalizedRoute() {
+      const hash = window.location.hash;
+      if (hash && hash.startsWith('#/')) {
+        return hash.slice(1).replace(/\/+$/, '') || '/';
+      }
+      let current = window.location.pathname;
+      if (APP_BASE_PATH !== '/' && current.startsWith(APP_BASE_PATH.slice(0, -1))) {
+        current = current.slice(APP_BASE_PATH.slice(0, -1).length) || '/';
+      }
+      return current.replace(/\/+$/, '') || '/';
+    }
+
+    function buildShareableRouteUrl(logicalPath) {
+      const baseOrigin = window.location.protocol.startsWith('http')
+        ? window.location.origin
+        : 'https://nusaiklan.id';
+      if (!logicalPath || logicalPath === '/') {
+        return `${baseOrigin}${APP_BASE_PATH}`;
+      }
+      return `${baseOrigin}${APP_BASE_PATH}#${logicalPath}`;
+    }
+
+    function updateRouteUrl(logicalPath, push = false) {
+      if (!window.location.protocol.startsWith('http')) return;
+      try {
+        if (getNormalizedRoute() === logicalPath) return;
+        const targetUrl = logicalPath === '/'
+          ? `${APP_BASE_PATH}${window.location.search}`
+          : `${APP_BASE_PATH}${window.location.search}#${logicalPath}`;
+        if (push) {
+          window.history.pushState({}, '', targetUrl);
+        } else {
+          window.history.replaceState({}, '', targetUrl);
+        }
+      } catch (e) {}
+    }
+
+    function updatePageSeoMeta(ad = null) {
+      const metaDescEl = document.getElementById('meta-description');
+      const canonicalEl = document.getElementById('canonical-link');
+      const liveHeadSchema = document.getElementById('page-json-ld');
+      const baseOrigin = window.location.protocol.startsWith('http') ? window.location.origin : 'https://nusaiklan.id';
+
+      if (!ad) {
+        document.title = DEFAULT_SEO.title;
+        if (metaDescEl) metaDescEl.setAttribute('content', DEFAULT_SEO.description);
+        if (canonicalEl) canonicalEl.setAttribute('href', `${baseOrigin}${APP_BASE_PATH}`);
+        if (liveHeadSchema) {
+          liveHeadSchema.textContent = JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "name": SITE_CONFIG.siteName,
+            "url": `${baseOrigin}${APP_BASE_PATH}`,
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": `${baseOrigin}${APP_BASE_PATH}?q={search_term_string}`,
+              "query-input": "required name=search_term_string"
+            }
+          });
+        }
+        return;
+      }
+
+      const adUrl = buildShareableRouteUrl(getAdRelativePath(ad));
+      const seoTitle = `${ad.title} - ${ad.city} | ${SITE_CONFIG.siteName}`;
+      const seoDesc = `${ad.title} di ${ad.city} harga ${formatRupiah(ad.price)}. ${ad.description.slice(0, 110)}... Hubungi ${ad.seller} via WhatsApp.`;
+
+      document.title = seoTitle;
+      if (metaDescEl) metaDescEl.setAttribute('content', seoDesc);
+      if (canonicalEl) canonicalEl.setAttribute('href', adUrl);
+      if (liveHeadSchema) {
+        liveHeadSchema.textContent = JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Product",
+          "name": ad.title,
+          "image": [ad.image],
+          "description": ad.description,
+          "category": ad.category,
+          "offers": {
+            "@type": "Offer",
+            "url": adUrl,
+            "priceCurrency": "IDR",
+            "price": ad.price,
+            "availability": "https://schema.org/InStock",
+            "seller": { "@type": "Person", "name": ad.seller }
+          }
+        });
+      }
+    }
+
+    function syncRouteFromUrl() {
+      const path = getNormalizedRoute();
+
+      if (path === '/admin') {
+        if (isAdminUnlocked) {
+          switchTab('admin', false);
+        } else {
+          openAdminModal();
+        }
+        return;
+      }
+
+      if (path === '/iklan-saya') {
+        switchTab('myads', false);
+        return;
+      }
+
+      const adMatch = path.match(/^\/iklan\/[^/]+\/[^/]+\/.+-(\d+)$/);
+      if (adMatch) {
+        const targetId = adMatch[1];
+        const foundAd = adsState.find(item => String(item.id) === String(targetId));
+        if (foundAd) {
+          openDetailModal(foundAd.id, false);
+          return;
+        }
+      }
+    }
+
+    function syncAdminNavVisibility() {
+      const adminTabBtn = document.getElementById('nav-tab-admin');
+      if (isAdminUnlocked) {
+        adminTabBtn.classList.remove('hidden');
+      } else {
+        adminTabBtn.classList.add('hidden');
+      }
+    }
+
+    async function syncSupabaseAdminSession() {
+      if (!supabaseClient) return;
+      try {
+        const { data: { session } } = await supabaseClient.auth.getSession();
+        const userEmail = session?.user?.email?.toLowerCase() || '';
+        const configuredEmail = SITE_CONFIG.adminEmail.trim().toLowerCase();
+
+        if (session && userEmail && userEmail === configuredEmail) {
+          isAdminUnlocked = true;
+          sessionStorage.setItem(ADMIN_SESSION_KEY, 'true');
+        } else {
+          isAdminUnlocked = false;
+          sessionStorage.removeItem(ADMIN_SESSION_KEY);
+        }
+        syncAdminNavVisibility();
+      } catch (err) {
+        console.warn('Gagal memeriksa sesi Supabase Auth:', err);
+      }
+    }
+
+    function openAdminModal() {
+      if (isAdminUnlocked) {
+        switchTab('admin');
+        return;
+      }
+      const emailInput = document.getElementById('admin-email-input');
+      const passInput = document.getElementById('admin-password-input');
+      if (emailInput) emailInput.value = '';
+      if (passInput) passInput.value = '';
+      document.getElementById('admin-modal').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeAdminModal() {
+      document.getElementById('admin-modal').classList.add('hidden');
+      if (!isAdminUnlocked && getNormalizedRoute() === '/admin') {
+        updateRouteUrl('/');
+      }
+    }
+
+    async function verifyAdminLogin(event) {
+      event.preventDefault();
+      const emailInput = document.getElementById('admin-email-input').value.trim();
+      const passwordInput = document.getElementById('admin-password-input').value;
+      const submitBtn = document.getElementById('admin-login-btn');
+
+      if (!supabaseClient) {
+        showToast('Konfigurasi Supabase belum aktif. Periksa supabaseUrl dan supabaseAnonKey.', 'warning');
+        return;
+      }
+
+      if (emailInput.toLowerCase() !== SITE_CONFIG.adminEmail.trim().toLowerCase()) {
+        showToast('Email tidak terdaftar sebagai Admin platform.', 'warning');
+        return;
+      }
+
+      const originalBtnText = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Memverifikasi...';
+
+      try {
+        const { data, error } = await supabaseClient.auth.signInWithPassword({
+          email: emailInput,
+          password: passwordInput
+        });
+
+        if (error) {
+          showToast('Login gagal: ' + error.message, 'warning');
+          return;
+        }
+
+        if (data?.user?.email?.toLowerCase() === SITE_CONFIG.adminEmail.trim().toLowerCase()) {
+          isAdminUnlocked = true;
+          sessionStorage.setItem(ADMIN_SESSION_KEY, 'true');
+          closeAdminModal();
+          syncAdminNavVisibility();
+          switchTab('admin');
+          showToast('Login Admin berhasil! Panel Pemilik dibuka.', 'success');
+        } else {
+          await supabaseClient.auth.signOut();
+          showToast('Akun tidak memiliki hak akses Admin.', 'warning');
+        }
+      } catch (err) {
+        showToast('Terjadi kesalahan saat login: ' + err.message, 'warning');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalBtnText;
+      }
+    }
+
+    async function lockAdminPanel() {
+      if (supabaseClient) {
+        await supabaseClient.auth.signOut();
+      }
+      isAdminUnlocked = false;
+      sessionStorage.removeItem(ADMIN_SESSION_KEY);
+      syncAdminNavVisibility();
+      switchTab('explore');
+      showToast('Sesi Admin ditutup & Panel Pemilik dikunci.', 'info');
+    }
+
+    function switchTab(tabName, syncHistory = true) {
+      if (tabName === 'admin' && !isAdminUnlocked) {
+        openAdminModal();
+        return;
+      }
+      currentTab = tabName;
+
+      if (syncHistory) {
+        const targetPath = tabName === 'admin'
+          ? '/admin'
+          : tabName === 'myads'
+            ? '/iklan-saya'
+            : '/';
+        updateRouteUrl(targetPath, true);
+      }
+
+      ['explore', 'myads', 'admin'].forEach(name => {
+        const viewEl = document.getElementById(`view-${name}`);
+        const btnEl = document.getElementById(`nav-tab-${name}`);
+        if (!viewEl || !btnEl) return;
+        if (name === tabName) {
+          viewEl.classList.remove('hidden');
+          btnEl.classList.remove('text-slate-600', 'hover:bg-slate-100', 'font-medium');
+          btnEl.classList.add('bg-blue-50', 'text-blue-800', 'font-semibold');
+        } else {
+          viewEl.classList.add('hidden');
+          btnEl.classList.add('text-slate-600', 'hover:bg-slate-100', 'font-medium');
+          btnEl.classList.remove('bg-blue-50', 'text-blue-800', 'font-semibold');
+        }
+      });
+
+      if (tabName === 'myads') renderMyAdsView();
+      if (tabName === 'admin') renderAdminDashboard();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleSearch(val) {
+      searchQuery = val.trim().toLowerCase();
+      document.getElementById('search-input-desktop').value = val;
+      document.getElementById('search-input-mobile').value = val;
+
+      const clearDesk = document.getElementById('clear-search-desktop');
+      const clearMob = document.getElementById('clear-search-mobile');
+      if (searchQuery.length > 0) {
+        clearDesk.classList.remove('hidden');
+        clearMob.classList.remove('hidden');
+      } else {
+        clearDesk.classList.add('hidden');
+        clearMob.classList.add('hidden');
+      }
+
+      if (currentTab !== 'explore') switchTab('explore');
+      renderExploreListings();
+    }
+
+    function clearSearch() { handleSearch(''); }
+    function setCategoryFilter(cat) { filterCategory = cat; renderCategoryPills(); renderExploreListings(); }
+    function setCityFilter(city) { filterCity = city; renderExploreListings(); }
+    function setSortFilter(sortVal) { sortBy = sortVal; renderExploreListings(); }
+
+    function resetAllFilters() {
+      filterCategory = 'Semua';
+      filterCity = 'Semua Kota';
+      sortBy = 'relevant';
+      document.getElementById('city-filter').value = 'Semua Kota';
+      document.getElementById('sort-filter').value = 'relevant';
+      clearSearch();
+      renderCategoryPills();
+      renderExploreListings();
+    }
+
+    // =========================================================================
+    // 6. RENDER TAB 1: JELAJAH IKLAN
+    // =========================================================================
+    function renderCategoryPills() {
+      const container = document.getElementById('category-filters');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const count = cat.id === 'Semua'
+          ? adsState.length
+          : adsState.filter(a => a.category === cat.id).length;
+        const isActive = filterCategory === cat.id;
+        return `
+          <button
+            type="button"
+            onclick="setCategoryFilter('${cat.id}')"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
+              isActive
+                ? 'bg-blue-800 text-white shadow-sm'
+                : 'bg-slate-100 text-slate-700 hover:bg-slate-200/80'
+            }"
+          >
+            <i data-lucide="${cat.icon}" class="w-3.5 h-3.5"></i>
+            <span>${cat.label}</span>
+            <span class="px-1.5 py-0.5 rounded-full text-[10px] ${isActive ? 'bg-white/20 text-white' : 'bg-white text-slate-600'}">${count}</span>
+          </button>
+        `;
+      }).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function getFilteredAds() {
+      let filtered = adsState.filter(ad => {
+        const matchCat = filterCategory === 'Semua' || ad.category === filterCategory;
+        const matchCity = filterCity === 'Semua Kota' || ad.city === filterCity;
+        const matchQuery = !searchQuery ||
+          ad.title.toLowerCase().includes(searchQuery) ||
+          ad.description.toLowerCase().includes(searchQuery) ||
+          ad.category.toLowerCase().includes(searchQuery) ||
+          ad.city.toLowerCase().includes(searchQuery);
+        return matchCat && matchCity && matchQuery;
+      });
+
+      const tierWeight = { pro: 3, highlight: 2, free: 1 };
+      filtered.sort((a, b) => {
+        if (sortBy === 'relevant') {
+          if ((tierWeight[b.tier] || 1) !== (tierWeight[a.tier] || 1)) {
+            return (tierWeight[b.tier] || 1) - (tierWeight[a.tier] || 1);
+          }
+          return b.createdAt - a.createdAt;
+        }
+        if (sortBy === 'newest') return b.createdAt - a.createdAt;
+        if (sortBy === 'price-asc') return a.price - b.price;
+        if (sortBy === 'price-desc') return b.price - a.price;
+        return 0;
+      });
+
+      return filtered;
+    }
+
+    function createAdCardHtml(ad) {
+      const isPaid = ad.tier === 'pro' || ad.tier === 'highlight';
+      const fallbackUrl = getFallbackSvgUrl(ad.category);
+      const owned = isAdOwnedByCurrentUser(ad.id);
+
+      const cardBorder = isPaid
+        ? 'border-amber-400 ring-1 ring-amber-300/60 bg-gradient-to-b from-amber-50/40 to-white'
+        : 'border-slate-200 bg-white hover:border-blue-300';
+
+      return `
+        <article
+          onclick="openDetailModal(${ad.id})"
+          class="group cursor-pointer rounded-2xl border ${cardBorder} overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
+        >
+          <div>
+            <div class="relative aspect-video bg-slate-100 overflow-hidden">
+              <img
+                src="${ad.image}"
+                alt="${ad.title}"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='${fallbackUrl}';"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+              <div class="absolute top-2.5 left-2.5 flex flex-wrap gap-1.5">
+                ${isPaid ? `
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-amber-500 text-slate-950 shadow">
+                    <i data-lucide="zap" class="w-3 h-3"></i> DISOROT
+                  </span>
+                ` : `
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-slate-900/75 text-white backdrop-blur-sm">
+                    ${ad.category}
+                  </span>
+                `}
+                ${ad.verified ? `
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-blue-800 text-white shadow">
+                    <i data-lucide="shield-check" class="w-3 h-3"></i> TERVERIFIKASI
+                  </span>
+                ` : ''}
+              </div>
+
+              ${owned ? `
+                <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-600 text-white shadow">
+                  Iklan Anda
+                </span>
+              ` : ''}
+            </div>
+
+            <div class="p-3.5">
+              <div class="flex items-center justify-between gap-2 text-[11px] text-slate-500 mb-1">
+                <span class="font-medium text-blue-800">${ad.category}</span>
+                <span>${formatRelativeTime(ad.createdAt)}</span>
+              </div>
+
+              <div class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight">
+                ${formatRupiah(ad.price)}
+              </div>
+
+              <h3 class="text-xs sm:text-sm font-semibold text-slate-800 group-hover:text-blue-800 line-clamp-2 mt-1 leading-snug min-h-[2.5rem]">
+                ${ad.title}
+              </h3>
+            </div>
+          </div>
+
+          <div class="px-3.5 py-2.5 border-t border-slate-100 bg-slate-50/60 flex items-center justify-between text-[11px] text-slate-500">
+            <span class="inline-flex items-center gap-1 font-medium text-slate-700 truncate">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-blue-800 shrink-0"></i>
+              <span>${ad.city}</span>
+            </span>
+            <div class="flex items-center gap-2.5 shrink-0">
+              <span class="inline-flex items-center gap-1" title="Jumlah tayangan">
+                <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                <span>${ad.views.toLocaleString('id-ID')}</span>
+              </span>
+              <span class="inline-flex items-center gap-1 text-emerald-700 font-semibold">
+                <span>Detail</span>
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+              </span>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderExploreListings() {
+      const filtered = getFilteredAds();
+      const spotlightAds = filtered.filter(ad => ad.tier === 'pro' || ad.tier === 'highlight');
+      const spotlightSection = document.getElementById('spotlight-section');
+      const spotlightGrid = document.getElementById('spotlight-grid');
+      const listingsGrid = document.getElementById('listings-grid');
+      const emptyState = document.getElementById('empty-state');
+      const counter = document.getElementById('results-counter');
+
+      counter.textContent = `Menampilkan ${filtered.length} iklan aktif`;
+
+      if (spotlightAds.length > 0) {
+        spotlightSection.classList.remove('hidden');
+        spotlightGrid.innerHTML = spotlightAds.map(ad => createAdCardHtml(ad)).join('');
+      } else {
+        spotlightSection.classList.add('hidden');
+      }
+
+      if (filtered.length > 0) {
+        emptyState.classList.add('hidden');
+        listingsGrid.classList.remove('hidden');
+        listingsGrid.innerHTML = filtered.map(ad => createAdCardHtml(ad)).join('');
+      } else {
+        listingsGrid.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+      }
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 7. MODAL DETAIL IKLAN & REDIRECT LANGSUNG WHATSAPP
+    // =========================================================================
+    function copyAdWaTemplate(adId) {
+      const ad = adsState.find(item => String(item.id) === String(adId));
+      if (!ad) return;
+      const msg = `Halo ${ad.seller}, saya melihat iklan "${ad.title}" (${formatRupiah(ad.price)}) di ${SITE_CONFIG.siteName}. Apakah masih tersedia?`;
+      copyTextToClipboard(msg, 'Template pesan WhatsApp berhasil disalin!');
+    }
+
+    async function openDetailModal(adId, syncHistory = true) {
+      const ad = adsState.find(item => String(item.id) === String(adId));
+      if (!ad) return;
+
+      ad.views += 1;
+      saveAdsToLocal();
+      if (supabaseClient) {
+        supabaseClient.from('ads').update({ views: ad.views }).eq('id', ad.id).then(() => {});
+      }
+
+      if (syncHistory) {
+        updateRouteUrl(getAdRelativePath(ad), true);
+      }
+      updatePageSeoMeta(ad);
+      renderExploreListings();
+      updateMyAdsBadge();
+
+      const modal = document.getElementById('detail-modal');
+      const breadcrumb = document.getElementById('detail-breadcrumb');
+      const body = document.getElementById('detail-modal-body');
+      const fallbackUrl = getFallbackSvgUrl(ad.category);
+      const isPaid = ad.tier === 'pro' || ad.tier === 'highlight';
+      const needsLoanCalc = ad.category === 'Properti' || ad.category === 'Otomotif';
+      const defaultWaMessage = `Halo ${ad.seller}, saya melihat iklan "${ad.title}" (${formatRupiah(ad.price)}) di ${SITE_CONFIG.siteName}. Apakah masih tersedia?`;
+      const waDirectUrl = buildWhatsAppUrl(ad.whatsapp, defaultWaMessage);
+
+      breadcrumb.innerHTML = `
+        <span>${SITE_CONFIG.siteName}</span>
+        <span>›</span>
+        <span>${ad.city}</span>
+        <span>›</span>
+        <span>${ad.category}</span>
+        <span>›</span>
+        <span class="font-semibold text-slate-800 truncate">${ad.title}</span>
+      `;
+
+      const specsEntries = Object.entries(ad.specs || {
+        'Kategori': ad.category,
+        'Lokasi Kota': ad.city,
+        'Status Iklan': isPaid ? 'Prioritas Disorot' : 'Reguler Gratis'
+      });
+
+      body.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 space-y-4">
+            <div class="relative rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 aspect-video">
+              <img
+                src="${ad.image}"
+                alt="${ad.title}"
+                onerror="this.onerror=null;this.src='${fallbackUrl}';"
+                class="w-full h-full object-cover"
+              />
+              <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                ${isPaid ? `
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-extrabold bg-amber-500 text-slate-950 shadow">
+                    <i data-lucide="zap" class="w-3.5 h-3.5"></i> IKLAN DISOROT
+                  </span>
+                ` : ''}
+                ${ad.verified ? `
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-blue-800 text-white shadow">
+                    <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> PENGIKLAN TERVERIFIKASI
+                  </span>
+                ` : ''}
+              </div>
+            </div>
+
+            <div>
+              <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-1">
+                <span class="px-2.5 py-0.5 rounded-md bg-blue-50 text-blue-800 font-bold">${ad.category}</span>
+                <span>•</span>
+                <span class="inline-flex items-center gap-1 font-medium text-slate-700"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-blue-800"></i> ${ad.city}</span>
+                <span>•</span>
+                <span>Tayang ${formatRelativeTime(ad.createdAt)}</span>
+              </div>
+              <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug">${ad.title}</h2>
+              <div class="text-2xl sm:text-3xl font-extrabold text-blue-900 mt-2">${formatRupiah(ad.price)}</div>
+            </div>
+
+            <div class="bg-slate-50 rounded-xl border border-slate-200 p-4">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">Spesifikasi Utama</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                ${specsEntries.map(([k, v]) => `
+                  <div class="bg-white px-3 py-2 rounded-lg border border-slate-200/70">
+                    <span class="block text-[11px] text-slate-500">${k}</span>
+                    <span class="text-xs font-bold text-slate-800">${v}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Deskripsi Lengkap</h3>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line">${ad.description}</p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-4">
+            <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm space-y-3.5">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-full bg-blue-900 text-white flex items-center justify-center font-extrabold text-base shrink-0">
+                  ${ad.seller.charAt(0).toUpperCase()}
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <h4 class="text-sm font-bold text-slate-900 truncate">${ad.seller}</h4>
+                    ${ad.verified ? '<i data-lucide="badge-check" class="w-4 h-4 text-blue-700 shrink-0"></i>' : ''}
+                  </div>
+                  <p class="text-xs text-slate-500">Nomor WhatsApp Terdaftar • Respons Cepat</p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 text-center">
+                <div>
+                  <span class="block text-[11px] text-slate-500">Total Dilihat</span>
+                  <span class="text-sm font-extrabold text-slate-900">${ad.views.toLocaleString('id-ID')}x</span>
+                </div>
+                <div class="border-l border-slate-200">
+                  <span class="block text-[11px] text-slate-500">Peminat WA</span>
+                  <span id="detail-wa-count" class="text-sm font-extrabold text-emerald-700">${ad.waClicks.toLocaleString('id-ID')} Orang</span>
+                </div>
+              </div>
+
+              <!-- Tombol Langsung Membuka Aplikasi / Web WhatsApp -->
+              <a
+                href="${waDirectUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+                onclick="recordWhatsAppClick(${ad.id})"
+                class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md shadow-emerald-700/20 flex items-center justify-center gap-2 transition-all"
+              >
+                <i data-lucide="message-circle" class="w-5 h-5"></i>
+                <span>Hubungi via WhatsApp</span>
+              </a>
+
+              <div class="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onclick="copyAdWaTemplate(${ad.id})"
+                  class="py-2 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-semibold inline-flex items-center justify-center gap-1.5"
+                >
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                  <span>Salin Pesan</span>
+                </button>
+                <button
+                  type="button"
+                  onclick="shareAdLink(${ad.id})"
+                  class="py-2 px-3 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 text-xs font-semibold inline-flex items-center justify-center gap-1.5"
+                >
+                  <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                  <span>Bagikan Iklan</span>
+                </button>
+              </div>
+            </div>
+
+            ${needsLoanCalc ? `
+              <div class="rounded-2xl border border-blue-200 bg-gradient-to-b from-blue-50/70 to-white p-4 space-y-3">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-1.5">
+                    <i data-lucide="calculator" class="w-4 h-4 text-blue-800"></i>
+                    <h4 class="text-xs sm:text-sm font-extrabold text-blue-950">
+                      Simulasi ${ad.category === 'Properti' ? 'Cicilan KPR' : 'Kredit Kendaraan'}
+                    </h4>
+                  </div>
+                </div>
+
+                <div class="space-y-2.5 text-xs">
+                  <div>
+                    <div class="flex justify-between font-semibold text-slate-700 mb-1">
+                      <span>Uang Muka (DP):</span>
+                      <span id="loan-dp-label" class="text-blue-800 font-bold">20% (${formatRupiah(Math.round(ad.price * 0.2))})</span>
+                    </div>
+                    <input type="range" id="loan-dp-slider" min="10" max="50" step="5" value="20" oninput="recalcLoan(${ad.price}, '${ad.category}')" class="w-full cursor-pointer" />
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between font-semibold text-slate-700 mb-1">
+                      <span>Tenor Cicilan:</span>
+                      <span id="loan-tenor-label" class="text-blue-800 font-bold">${ad.category === 'Properti' ? '15 Tahun' : '4 Tahun'}</span>
+                    </div>
+                    <input
+                      type="range"
+                      id="loan-tenor-slider"
+                      min="1"
+                      max="${ad.category === 'Properti' ? '20' : '5'}"
+                      step="1"
+                      value="${ad.category === 'Properti' ? '15' : '4'}"
+                      oninput="recalcLoan(${ad.price}, '${ad.category}')"
+                      class="w-full cursor-pointer"
+                    />
+                  </div>
+                </div>
+
+                <div class="p-3 rounded-xl bg-white border border-blue-200 flex items-center justify-between gap-2">
+                  <div>
+                    <span class="block text-[11px] text-slate-500">Estimasi Angsuran / Bulan</span>
+                    <span id="loan-monthly-result" class="text-base font-extrabold text-blue-900">Menghitung...</span>
+                  </div>
+                  <a
+                    href="${buildWhatsAppUrl(SITE_CONFIG.adminWhatsApp, `Halo Admin ${SITE_CONFIG.siteName}, saya tertarik simulasi kredit untuk iklan "${ad.title}" (${formatRupiah(ad.price)}).`)}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="px-3 py-2 rounded-lg bg-blue-800 hover:bg-blue-900 text-white text-[11px] font-bold shrink-0"
+                  >
+                    Tanya Kredit
+                  </a>
+                </div>
+              </div>
+            ` : ''}
+
+            <div class="pt-1">
+              <button
+                type="button"
+                onclick="toggleReportPanel()"
+                class="w-full py-2 px-3 rounded-xl border border-slate-200 hover:bg-rose-50 hover:border-rose-200 text-slate-500 hover:text-rose-700 text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
+              >
+                <i data-lucide="flag" class="w-3.5 h-3.5"></i>
+                <span>Laporkan Iklan</span>
+              </button>
+
+              <div id="report-panel" class="hidden mt-2.5 p-3.5 rounded-xl bg-rose-50 border border-rose-200 space-y-2.5">
+                <p class="text-xs font-bold text-rose-900">Pilih alasan pelaporan:</p>
+                <select id="report-reason" class="w-full text-xs bg-white border border-rose-200 rounded-lg px-2.5 py-2 text-slate-700">
+                  <option value="Indikasi Penipuan / Harga Tidak Wajar">Indikasi Penipuan / Harga Tidak Wajar</option>
+                  <option value="Iklan Duplikat / Spam Berulang">Iklan Duplikat / Spam Berulang</option>
+                  <option value="Kategori atau Lokasi Tidak Sesuai">Kategori atau Lokasi Tidak Sesuai</option>
+                  <option value="Nomor WhatsApp Tidak Aktif">Nomor WhatsApp Tidak Aktif</option>
+                </select>
+                <div class="flex justify-end gap-2">
+                  <button type="button" onclick="toggleReportPanel()" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-white">Batal</button>
+                  <button type="button" onclick="submitAdReport(${ad.id})" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">Kirim Laporan</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      if (needsLoanCalc) recalcLoan(ad.price, ad.category);
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeDetailModal() {
+      document.getElementById('detail-modal').classList.add('hidden');
+      updatePageSeoMeta(null);
+      const fallbackPath = currentTab === 'admin'
+        ? '/admin'
+        : currentTab === 'myads'
+          ? '/iklan-saya'
+          : '/';
+      updateRouteUrl(fallbackPath);
+    }
+
+    function shareAdLink(adId) {
+      const ad = adsState.find(item => String(item.id) === String(adId));
+      if (!ad) return;
+      const shareUrl = buildShareableRouteUrl(getAdRelativePath(ad));
+
+      if (navigator.share) {
+        navigator.share({
+          title: `${ad.title} - ${formatRupiah(ad.price)}`,
+          text: `Cek iklan "${ad.title}" di ${SITE_CONFIG.siteName}`,
+          url: shareUrl
+        }).catch(() => {});
+      } else {
+        copyTextToClipboard(shareUrl, 'Link iklan berhasil disalin ke clipboard!');
+      }
+    }
+
+    function recordWhatsAppClick(adId) {
+      const ad = adsState.find(item => String(item.id) === String(adId));
+      if (!ad) return;
+      ad.waClicks += 1;
+      saveAdsToLocal();
+      if (supabaseClient) {
+        supabaseClient.from('ads').update({ wa_clicks: ad.waClicks }).eq('id', ad.id).then(() => {});
+      }
+      const countEl = document.getElementById('detail-wa-count');
+      if (countEl) countEl.textContent = `${ad.waClicks.toLocaleString('id-ID')} Orang`;
+    }
+
+    function recalcLoan(price, category) {
+      const dpPercent = Number(document.getElementById('loan-dp-slider').value);
+      const tenorYears = Number(document.getElementById('loan-tenor-slider').value);
+      const annualRate = category === 'Properti' ? 0.0675 : 0.075;
+      const dpAmount = Math.round(price * (dpPercent / 100));
+      const principal = price - dpAmount;
+      const monthlyRate = annualRate / 12;
+      const months = tenorYears * 12;
+      const monthlyInstallment = Math.round(
+        (principal * monthlyRate) / (1 - Math.pow(1 + monthlyRate, -months))
+      );
+
+      document.getElementById('loan-dp-label').textContent = `${dpPercent}% (${formatRupiah(dpAmount)})`;
+      document.getElementById('loan-tenor-label').textContent = `${tenorYears} Tahun (${months} bln)`;
+      document.getElementById('loan-monthly-result').textContent = `${formatRupiah(monthlyInstallment)} / bln`;
+    }
+
+    function toggleReportPanel() {
+      document.getElementById('report-panel').classList.toggle('hidden');
+    }
+
+    function submitAdReport(adId) {
+      const reason = document.getElementById('report-reason').value;
+      if (!reportedAdIds.includes(String(adId))) {
+        reportedAdIds.push(String(adId));
+      }
+      document.getElementById('report-panel').classList.add('hidden');
+      showToast(`Laporan diterima ("${reason}"). Tim moderasi akan meninjau iklan #${adId}.`, 'warning');
+    }
+
+    // =========================================================================
+    // 8. MODAL PASANG IKLAN BARU (DENGAN UPLOAD FOTO & PEMBAYARAN DOKU)
+    // =========================================================================
+    function openPostModal(defaultTier = 'free') {
+      document.getElementById('post-modal').classList.remove('hidden');
+      document.querySelectorAll('input[name="ad-tier"]').forEach(r => {
+        r.checked = (r.value === defaultTier);
+      });
+      handleTierChange(defaultTier);
+      updatePresetImages();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closePostModal() {
+      document.getElementById('post-modal').classList.add('hidden');
+    }
+
+    function handleCategoryPresetChange() {
+      const category = document.getElementById('ad-category').value;
+      const presets = CATEGORY_PRESETS[category] || CATEGORY_PRESETS['Properti'];
+      const urlInput = document.getElementById('ad-image-url');
+      if (!urlInput.value.startsWith('data:image/')) {
+        urlInput.value = presets[0].url;
+      }
+      updatePresetImages();
+    }
+
+    function updateImagePreview() {
+      const urlInput = document.getElementById('ad-image-url');
+      const previewImg = document.getElementById('ad-image-preview');
+      const category = document.getElementById('ad-category').value;
+      if (previewImg) {
+        previewImg.onerror = function() {
+          this.onerror = null;
+          this.src = getFallbackSvgUrl(category);
+        };
+        previewImg.src = urlInput.value.trim() || getFallbackSvgUrl(category);
+      }
+    }
+
+    function updatePresetImages() {
+      const category = document.getElementById('ad-category').value;
+      const presets = CATEGORY_PRESETS[category] || CATEGORY_PRESETS['Properti'];
+      const container = document.getElementById('preset-image-list');
+      const urlInput = document.getElementById('ad-image-url');
+
+      if (!urlInput.value) urlInput.value = presets[0].url;
+
+      container.innerHTML = presets.map(item => `
+        <button
+          type="button"
+          onclick="selectPresetImage('${item.url}')"
+          class="group relative rounded-lg overflow-hidden border-2 ${urlInput.value === item.url ? 'border-blue-800' : 'border-transparent'} aspect-video bg-slate-200 focus:outline-none"
+        >
+          <img src="${item.url}" alt="${item.label}" class="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+          <span class="absolute inset-x-0 bottom-0 bg-slate-900/75 text-white text-[10px] font-semibold py-0.5 px-1 truncate">
+            ${item.label}
+          </span>
+        </button>
+      `).join('');
+
+      updateImagePreview();
+    }
+
+    function selectPresetImage(url) {
+      document.getElementById('ad-image-url').value = url;
+      updatePresetImages();
+    }
+
+    function handleLocalImageUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        showToast('Pilih file gambar (JPG, PNG, atau WebP).', 'warning');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const maxWidth = 800;
+          let width = img.width;
+          let height = img.height;
+          if (width > maxWidth) {
+            height = Math.round((height * maxWidth) / width);
+            width = maxWidth;
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.78);
+          document.getElementById('ad-image-url').value = compressedDataUrl;
+          updatePresetImages();
+          showToast('Foto berhasil diunggah & dioptimalkan.', 'success');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleTierChange(tier) {
+      const checkoutBox = document.getElementById('paid-tier-checkout-info');
+      const totalLabel = document.getElementById('checkout-total-label');
+      const submitBtn = document.getElementById('submit-ad-btn');
+
+      if (tier === 'free') {
+        checkoutBox.classList.add('hidden');
+        submitBtn.className = 'px-5 py-2.5 rounded-xl bg-blue-800 hover:bg-blue-900 text-white text-xs sm:text-sm font-bold shadow-md inline-flex items-center gap-1.5 transition-all';
+        submitBtn.innerHTML = '<i data-lucide="send" class="w-4 h-4"></i><span>Tayangkan Iklan Gratis</span>';
+      } else {
+        const priceText = tier === 'highlight' ? 'Rp 25.000' : 'Rp 75.000';
+        totalLabel.textContent = priceText;
+        checkoutBox.classList.remove('hidden');
+        submitBtn.className = 'px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-extrabold shadow-md inline-flex items-center gap-1.5 transition-all';
+        submitBtn.innerHTML = `<i data-lucide="credit-card" class="w-4 h-4"></i><span>Simpan &amp; Bayar Otomatis (${priceText})</span>`;
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    async function submitNewAd(event) {
+      event.preventDefault();
+      const submitBtn = document.getElementById('submit-ad-btn');
+      if (submitBtn.disabled) return;
+      const originalBtnHtml = submitBtn.innerHTML;
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span>Menyimpan iklan...</span>';
+
+      try {
+        const title = document.getElementById('ad-title').value.trim();
+        const category = document.getElementById('ad-category').value;
+        const city = document.getElementById('ad-city').value;
+        const price = Number(document.getElementById('ad-price').value);
+        const seller = document.getElementById('ad-seller').value.trim();
+        const whatsapp = normalizeWaNumber(document.getElementById('ad-whatsapp').value.trim());
+        const description = document.getElementById('ad-description').value.trim();
+        const presets = CATEGORY_PRESETS[category] || CATEGORY_PRESETS['Properti'];
+        const image = document.getElementById('ad-image-url').value.trim() || presets[0].url;
+        const selectedTier = document.querySelector('input[name="ad-tier"]:checked').value;
+
+        const initialTier = isAdminUnlocked ? selectedTier : 'free';
+
+        const newAdObj = {
+          id: Date.now(),
+          title,
+          category,
+          city,
+          price,
+          tier: initialTier,
+          verified: isAdminUnlocked && selectedTier === 'pro',
+          seller,
+          whatsapp,
+          createdAt: Date.now(),
+          views: 1,
+          waClicks: 0,
+          image,
+          description,
+          specs: {
+            'Kategori': category,
+            'Kota Lokasi': city,
+            'Kontak': 'WhatsApp Langsung'
+          }
+        };
+
+        if (supabaseClient) {
+          const { data, error } = await supabaseClient
+            .from('ads')
+            .insert([{
+              title: newAdObj.title,
+              category: newAdObj.category,
+              city: newAdObj.city,
+              price: newAdObj.price,
+              tier: newAdObj.tier,
+              verified: newAdObj.verified,
+              seller: newAdObj.seller,
+              whatsapp: newAdObj.whatsapp,
+              views: 1,
+              wa_clicks: 0,
+              image: newAdObj.image,
+              description: newAdObj.description,
+              specs: newAdObj.specs
+            }])
+            .select()
+            .single();
+
+          if (error) {
+            throw new Error('Gagal menyimpan iklan ke database: ' + error.message);
+          }
+          if (data) {
+            newAdObj.id = data.id;
+          }
+        }
+
+        adsState.unshift(newAdObj);
+        ownedAdIds.push(newAdObj.id);
+        saveOwnedIds();
+        saveAdsToLocal();
+
+        document.getElementById('ad-title').value = '';
+        document.getElementById('ad-price').value = '';
+        document.getElementById('ad-description').value = '';
+        document.getElementById('ad-image-url').value = '';
+        const fileInput = document.getElementById('ad-image-file');
+        if (fileInput) fileInput.value = '';
+
+        closePostModal();
+        renderAll();
+
+        if (selectedTier === 'free' || isAdminUnlocked) {
+          showToast('Iklan Anda berhasil tayang!', 'success');
+        } else {
+          showToast('Iklan tersimpan! Membuka halaman pembayaran DOKU Checkout...', 'gold');
+          await mulaiPembayaranDoku(newAdObj.id, selectedTier, seller, whatsapp, null);
+        }
+      } catch (err) {
+        showToast(err.message || 'Terjadi kesalahan saat menyimpan iklan.', 'warning');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnHtml;
+        if (window.lucide) lucide.createIcons();
+      }
+    }
+
+    // =========================================================================
+    // 9. TAB 2: IKLAN SAYA (PUBLIK) & TAB 3: PANEL PEMILIK / ADMIN
+    // =========================================================================
+    function updateMyAdsBadge() {
+      const myAdsCount = adsState.filter(a => isAdOwnedByCurrentUser(a.id)).length;
+      const badge = document.getElementById('my-ads-badge');
+      if (badge) badge.textContent = myAdsCount;
+    }
+
+    function renderMyAdsView() {
+      const myAds = adsState.filter(ad => isAdOwnedByCurrentUser(ad.id));
+      const totalViews = myAds.reduce((sum, ad) => sum + ad.views, 0);
+      const totalWaClicks = myAds.reduce((sum, ad) => sum + ad.waClicks, 0);
+
+      document.getElementById('myads-kpi-cards').innerHTML = `
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <span class="text-xs font-semibold text-slate-500">Iklan Anda</span>
+          <div class="text-2xl font-extrabold text-slate-900 mt-1">${myAds.length}</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <span class="text-xs font-semibold text-slate-500">Total Dilihat</span>
+          <div class="text-2xl font-extrabold text-slate-900 mt-1">${totalViews.toLocaleString('id-ID')}</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <span class="text-xs font-semibold text-slate-500">Peminat WhatsApp</span>
+          <div class="text-2xl font-extrabold text-emerald-700 mt-1">${totalWaClicks.toLocaleString('id-ID')}</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <span class="text-xs font-semibold text-slate-500">Status</span>
+          <div class="text-sm font-extrabold text-blue-800 mt-2">Aktif Tayang</div>
+        </div>
+      `;
+
+      const listContainer = document.getElementById('my-ads-list');
+      if (myAds.length === 0) {
+        listContainer.innerHTML = `
+          <div class="p-8 text-center">
+            <p class="text-sm font-semibold text-slate-700">Anda belum memasang iklan dari perangkat ini.</p>
+            <button type="button" onclick="openPostModal('free')" class="mt-3 px-4 py-2 rounded-xl bg-blue-800 text-white text-xs font-bold">
+              + Pasang Iklan Pertama Anda
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      listContainer.innerHTML = myAds.map(ad => {
+        const fallbackUrl = getFallbackSvgUrl(ad.category);
+        return `
+          <div class="p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="flex items-start sm:items-center gap-3.5 min-w-0">
+              <img src="${ad.image}" alt="${ad.title}" onerror="this.onerror=null;this.src='${fallbackUrl}';" class="w-20 h-14 rounded-xl object-cover border border-slate-200 shrink-0" />
+              <div class="min-w-0">
+                <div class="text-[11px] text-slate-500 mb-0.5">${ad.category} • ${ad.city} • <strong>${ad.tier.toUpperCase()}</strong></div>
+                <h4 class="text-sm font-bold text-slate-900 truncate">${ad.title}</h4>
+                <div class="text-xs text-slate-600 mt-1">
+                  <span class="font-bold text-blue-900">${formatRupiah(ad.price)}</span> • ${ad.views} dilihat • ${ad.waClicks} klik WA
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              ${ad.tier === 'free' ? `
+                <button
+                  type="button"
+                  onclick="triggerUpgradeDoku('${ad.id}', 'highlight', this)"
+                  class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition-colors"
+                >
+                  Sundul / Sorot (Rp 25.000)
+                </button>
+                <button
+                  type="button"
+                  onclick="triggerUpgradeDoku('${ad.id}', 'pro', this)"
+                  class="px-3.5 py-2 rounded-xl bg-blue-800 hover:bg-blue-900 text-white text-xs font-extrabold transition-colors"
+                >
+                  Juragan Pro (Rp 75.000)
+                </button>
+              ` : ad.tier === 'highlight' ? `
+                <button
+                  type="button"
+                  onclick="triggerUpgradeDoku('${ad.id}', 'pro', this)"
+                  class="px-3.5 py-2 rounded-xl bg-blue-800 hover:bg-blue-900 text-white text-xs font-extrabold transition-colors"
+                >
+                  Upgrade Juragan Pro (Rp 75.000)
+                </button>
+              ` : ''}
+              <button type="button" onclick="openDetailModal(${ad.id})" class="px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-100 text-xs font-semibold">Lihat</button>
+              <button type="button" onclick="deleteAdById(${ad.id})" class="p-2 rounded-xl border border-slate-200 hover:bg-rose-50 text-rose-600" title="Hapus iklan">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderAdminDashboard() {
+      const totalViews = adsState.reduce((sum, ad) => sum + ad.views, 0);
+      const totalWaClicks = adsState.reduce((sum, ad) => sum + ad.waClicks, 0);
+      const paidCount = adsState.filter(ad => ad.tier !== 'free').length;
+
+      document.getElementById('admin-kpi-cards').innerHTML = `
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <span class="text-xs font-semibold text-slate-500">Total Semua Iklan</span>
+          <div class="text-2xl font-extrabold text-slate-900 mt-1">${adsState.length}</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <span class="text-xs font-semibold text-slate-500">Iklan Berbayar (Spotlight)</span>
+          <div class="text-2xl font-extrabold text-amber-600 mt-1">${paidCount}</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <span class="text-xs font-semibold text-slate-500">Total Tayangan</span>
+          <div class="text-2xl font-extrabold text-slate-900 mt-1">${totalViews.toLocaleString('id-ID')}</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <span class="text-xs font-semibold text-slate-500">Total Klik WhatsApp</span>
+          <div class="text-2xl font-extrabold text-emerald-700 mt-1">${totalWaClicks.toLocaleString('id-ID')}</div>
+        </div>
+      `;
+
+      const adminList = document.getElementById('admin-all-ads-list');
+      if (adsState.length === 0) {
+        adminList.innerHTML = `
+          <div class="p-8 text-center space-y-2.5">
+            <p class="text-sm font-semibold text-slate-700">Belum ada iklan di database.</p>
+            <button type="button" onclick="seedSampleAdsToDatabase()" class="px-4 py-2 rounded-xl bg-blue-800 text-white text-xs font-bold">
+              Isi 6 Data Contoh Sekarang
+            </button>
+          </div>
+        `;
+      } else {
+        adminList.innerHTML = adsState.map(ad => {
+          const fallbackUrl = getFallbackSvgUrl(ad.category);
+          const isReported = reportedAdIds.includes(String(ad.id));
+          return `
+            <div class="p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 hover:bg-slate-50">
+              <div class="flex items-start sm:items-center gap-3.5 min-w-0">
+                <img src="${ad.image}" alt="${ad.title}" onerror="this.onerror=null;this.src='${fallbackUrl}';" class="w-20 h-14 rounded-xl object-cover border border-slate-200 shrink-0" />
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                    <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase ${ad.tier === 'pro' ? 'bg-blue-100 text-blue-800' : ad.tier === 'highlight' ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-600'}">${ad.tier}</span>
+                    ${isReported ? '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-700">DILAPORKAN</span>' : ''}
+                    <span class="text-[11px] text-slate-500">#${ad.id} • ${ad.seller} (+${ad.whatsapp})</span>
+                  </div>
+                  <h4 class="text-sm font-bold text-slate-900 truncate">${ad.title}</h4>
+                  <div class="text-xs text-slate-600 mt-0.5">${formatRupiah(ad.price)} • ${ad.city} • ${ad.views} views</div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <button type="button" onclick="adminSetAdTier(${ad.id}, 'free')" class="px-2.5 py-1.5 rounded-lg border text-xs font-semibold ${ad.tier === 'free' ? 'bg-slate-800 text-white' : 'border-slate-200 text-slate-600'}">Gratis</button>
+                <button type="button" onclick="adminSetAdTier(${ad.id}, 'highlight')" class="px-2.5 py-1.5 rounded-lg border text-xs font-semibold ${ad.tier === 'highlight' ? 'bg-amber-500 text-slate-950' : 'border-slate-200 text-slate-600'}">Sorot</button>
+                <button type="button" onclick="adminSetAdTier(${ad.id}, 'pro')" class="px-2.5 py-1.5 rounded-lg border text-xs font-semibold ${ad.tier === 'pro' ? 'bg-blue-800 text-white' : 'border-slate-200 text-slate-600'}">Juragan Pro</button>
+                <button type="button" onclick="deleteAdById(${ad.id})" class="p-2 rounded-lg border border-rose-200 bg-rose-50 text-rose-600 hover:bg-rose-100" title="Hapus Iklan">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      updateProfitSimulator();
+      populateSeoSelector();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    async function adminSetAdTier(adId, newTier) {
+      const ad = adsState.find(item => String(item.id) === String(adId));
+      if (!ad) return;
+
+      ad.tier = newTier;
+      ad.verified = (newTier === 'pro');
+      ad.createdAt = Date.now();
+      saveAdsToLocal();
+
+      if (supabaseClient) {
+        const { error } = await supabaseClient.from('ads').update({
+          tier: newTier,
+          verified: ad.verified
+        }).eq('id', ad.id);
+
+        if (error) {
+          showToast('Gagal menyimpan ke Supabase: ' + error.message, 'warning');
+          return;
+        }
+      }
+
+      renderAll();
+      showToast(`Status iklan #${ad.id} diubah menjadi ${newTier.toUpperCase()}.`, 'gold');
+    }
+
+    async function deleteAdById(adId) {
+      const ad = adsState.find(item => String(item.id) === String(adId));
+      if (!ad) return;
+
+      if (!confirm(`Hapus iklan "${ad.title}" secara permanen?`)) {
+        return;
+      }
+
+      if (supabaseClient) {
+        if (!isAdminUnlocked) {
+          showToast('Untuk menghapus iklan yang sudah tayang di server, silakan hubungi Admin via WhatsApp.', 'info');
+          return;
+        }
+        const { error } = await supabaseClient.from('ads').delete().eq('id', ad.id);
+        if (error) {
+          showToast('Gagal menghapus di Supabase: ' + error.message, 'warning');
+          return;
+        }
+      }
+
+      adsState = adsState.filter(item => String(item.id) !== String(adId));
+      ownedAdIds = ownedAdIds.filter(id => String(id) !== String(adId));
+      saveOwnedIds();
+      saveAdsToLocal();
+
+      renderAll();
+      showToast('Iklan berhasil dihapus.', 'info');
+    }
+
+    function updateProfitSimulator() {
+      const dailyVisitors = Number(document.getElementById('sim-visitors').value);
+      const upgradeRate = Number(document.getElementById('sim-upgrade-rate').value);
+      const avgBoostPrice = Number(document.getElementById('sim-price').value);
+      const rpmAdsense = Number(document.getElementById('sim-rpm').value);
+
+      document.getElementById('sim-visitors-val').textContent = `${dailyVisitors.toLocaleString('id-ID')} / hari`;
+      document.getElementById('sim-upgrade-rate-val').textContent = `${upgradeRate.toFixed(1)}%`;
+      document.getElementById('sim-price-val').textContent = formatRupiah(avgBoostPrice);
+      document.getElementById('sim-rpm-val').textContent = formatRupiah(rpmAdsense);
+
+      const monthlyVisitors = dailyVisitors * 30;
+      const monthlyPageviews = Math.round(monthlyVisitors * 3.5);
+      const monthlyNewAds = Math.round(monthlyVisitors * 0.03);
+      const paidUpgrades = Math.round(monthlyNewAds * (upgradeRate / 100));
+
+      const revBoost = paidUpgrades * avgBoostPrice;
+      const revAds = Math.round((monthlyPageviews / 1000) * rpmAdsense);
+      const revAffiliate = Math.round(monthlyVisitors * 0.0035 * 3500);
+      const totalRev = revBoost + revAds + revAffiliate;
+
+      document.getElementById('sim-total-revenue').textContent = formatRupiah(totalRev);
+      document.getElementById('sim-monthly-stats').textContent =
+        `Dari ${monthlyVisitors.toLocaleString('id-ID')} pengunjung & ${monthlyPageviews.toLocaleString('id-ID')} pageviews/bulan (${paidUpgrades.toLocaleString('id-ID')} transaksi paket berbayar)`;
+
+      document.getElementById('sim-rev-boost').textContent = formatRupiah(revBoost);
+      document.getElementById('sim-rev-ads').textContent = formatRupiah(revAds);
+      document.getElementById('sim-rev-aff').textContent = formatRupiah(revAffiliate);
+
+      const safeTotal = Math.max(1, totalRev);
+      document.getElementById('bar-rev-boost').style.width = `${Math.round((revBoost / safeTotal) * 100)}%`;
+      document.getElementById('bar-rev-ads').style.width = `${Math.round((revAds / safeTotal) * 100)}%`;
+      document.getElementById('bar-rev-aff').style.width = `${Math.round((revAffiliate / safeTotal) * 100)}%`;
+    }
+
+    // =========================================================================
+    // 10. GENERATOR LIVE SEO & JSON-LD
+    // =========================================================================
+    function populateSeoSelector() {
+      const selector = document.getElementById('seo-ad-selector');
+      if (!selector || adsState.length === 0) return;
+      selector.innerHTML = adsState.map(ad => `<option value="${ad.id}">[${ad.city}] ${ad.title}</option>`).join('');
+      renderSeoInspector(adsState[0].id);
+    }
+
+    function renderSeoInspector(adId) {
+      const ad = adsState.find(item => String(item.id) === String(adId)) || adsState[0];
+      if (!ad) return;
+
+      const baseOrigin = window.location.protocol.startsWith('http') ? window.location.origin : 'https://nusaiklan.id';
+      const canonicalUrl = buildShareableRouteUrl(getAdRelativePath(ad));
+      const seoTitle = `${ad.title} - ${ad.city} | ${SITE_CONFIG.siteName}`;
+      const metaDesc = `${ad.title} di ${ad.city} harga ${formatRupiah(ad.price)}. ${ad.description.slice(0, 95)}... Hubungi ${ad.seller} via WhatsApp.`;
+
+      document.getElementById('serp-breadcrumb').textContent = `${baseOrigin}${APP_BASE_PATH} › iklan › ${slugify(ad.city)} › ${slugify(ad.category)}`;
+      document.getElementById('serp-title').textContent = seoTitle;
+      document.getElementById('serp-rich-meta').textContent = `${formatRupiah(ad.price)} • Tersedia • Lokasi: ${ad.city} (${ad.category})`;
+      document.getElementById('serp-description').textContent = metaDesc;
+      document.getElementById('seo-canonical-url').textContent = canonicalUrl;
+
+      const schemaObject = {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": ad.title,
+        "image": [ad.image],
+        "description": ad.description,
+        "category": ad.category,
+        "offers": {
+          "@type": "Offer",
+          "url": canonicalUrl,
+          "priceCurrency": "IDR",
+          "price": ad.price,
+          "availability": "https://schema.org/InStock",
+          "seller": { "@type": "Person", "name": ad.seller }
+        }
+      };
+
+      document.getElementById('seo-json-ld-output').textContent = JSON.stringify(schemaObject, null, 2);
+    }
+
+    function copySchemaCode() {
+      copyTextToClipboard(document.getElementById('seo-json-ld-output').textContent, 'Kode JSON-LD berhasil disalin!');
+    }
+
+    // =========================================================================
+    // 11. MODAL SPONSOR B2B
+    // =========================================================================
+    function openSponsorModal() {
+      document.getElementById('sponsor-modal').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeSponsorModal() {
+      document.getElementById('sponsor-modal').classList.add('hidden');
+    }
+
+    function submitSponsorLead(event) {
+      event.preventDefault();
+      const company = document.getElementById('sponsor-company').value.trim();
+      const wa = document.getElementById('sponsor-wa').value.trim();
+      closeSponsorModal();
+      const msg = `Halo Admin ${SITE_CONFIG.siteName}, saya tertarik memasang Banner Sponsor.\n• Perusahaan/Brand: ${company}\n• Kontak WA: ${wa}`;
+      window.open(buildWhatsAppUrl(SITE_CONFIG.adminWhatsApp, msg), '_blank', 'noopener,noreferrer');
+    }
+
+    // =========================================================================
+    // 12. INISIALISASI HALAMAN & LISTENER KEYBOARD / HASHCHANGE / POPSTATE
+    // =========================================================================
+    function renderAll() {
+      syncAdminNavVisibility();
+      updateMyAdsBadge();
+      renderCategoryPills();
+      renderExploreListings();
+      if (currentTab === 'myads') renderMyAdsView();
+      if (currentTab === 'admin') renderAdminDashboard();
+    }
+
+    function handleNavigationChange() {
+      const detailModal = document.getElementById('detail-modal');
+      if (detailModal && !detailModal.classList.contains('hidden')) {
+        detailModal.classList.add('hidden');
+        updatePageSeoMeta(null);
+      }
+      syncRouteFromUrl();
+    }
+
+    window.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        if (!document.getElementById('detail-modal').classList.contains('hidden')) closeDetailModal();
+        if (!document.getElementById('post-modal').classList.contains('hidden')) closePostModal();
+        if (!document.getElementById('sponsor-modal').classList.contains('hidden')) closeSponsorModal();
+        if (!document.getElementById('admin-modal').classList.contains('hidden')) closeAdminModal();
+      }
+    });
+
+    window.addEventListener('popstate', handleNavigationChange);
+    window.addEventListener('hashchange', handleNavigationChange);
+
+    if (supabaseClient) {
+      supabaseClient.auth.onAuthStateChange((_event, session) => {
+        const userEmail = session?.user?.email?.toLowerCase() || '';
+        const configuredEmail = SITE_CONFIG.adminEmail.trim().toLowerCase();
+        isAdminUnlocked = Boolean(session && userEmail && userEmail === configuredEmail);
+        if (isAdminUnlocked) {
+          sessionStorage.setItem(ADMIN_SESSION_KEY, 'true');
+        } else {
+          sessionStorage.removeItem(ADMIN_SESSION_KEY);
+          if (currentTab === 'admin') switchTab('explore');
+        }
+        syncAdminNavVisibility();
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      updatePageSeoMeta(null);
+      await syncSupabaseAdminSession();
+      await loadAllAds();
+      syncRouteFromUrl();
+      await cekStatusKembaliDariDoku();
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
