@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Pemilik &amp; Kendali Platform — NusaIklan.id</title>
+  <meta name="robots" content="noindex, nofollow" />
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons & Supabase Client via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    input[type="range"] { accent-color: #1E40AF; }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans antialiased selection:bg-blue-800 selection:text-white">
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- =================================================================== -->
+  <!-- LAYAR 1: GERBANG LOGIN KHUSUS PEMILIK (SUPABASE AUTH)               -->
+  <!-- =================================================================== -->
+  <section id="admin-login-screen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900">
+    <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-slate-900 text-white px-6 py-5 border-b border-slate-800">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center shadow">
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Akses Terbatas • URL Khusus</span>
+            <h1 class="text-lg font-extrabold tracking-tight">Panel Pemilik NusaIklan.id</h1>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <p class="text-xs text-slate-500 leading-relaxed">
+          Masuk menggunakan akun <strong>Email &amp; Password Admin</strong> yang terdaftar di Supabase Authentication untuk mengelola iklan, banner sponsor, harga paket, dan verifikasi agen.
+        </p>
+
+        <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+          <div>
+            <label for="login-email" class="block text-xs font-bold text-slate-700 mb-1">Email Pemilik</label>
+            <input
+              type="email"
+              id="login-email"
+              required
+              autocomplete="email"
+              placeholder="nusaiklan85@gmail.com"
+              class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-800"
+            />
+          </div>
+
+          <div>
+            <label for="login-password" class="block text-xs font-bold text-slate-700 mb-1">Password</label>
+            <input
+              type="password"
+              id="login-password"
+              required
+              autocomplete="current-password"
+              placeholder="Masukkan password akun Supabase"
+              class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-800"
+            />
+          </div>
+
+          <button
+            type="submit"
+            id="login-submit-btn"
+            class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold shadow-md transition-colors flex items-center justify-center gap-2"
+          >
+            <i data-lucide="lock-open" class="w-4 h-4 text-amber-400"></i>
+            <span>Masuk ke Ruang Kendali</span>
+          </button>
+        </form>
+
+        <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
+          <span>Supabase Auth Protected</span>
+          <a href="./index.html" class="text-blue-800 hover:underline font-semibold">← Kembali ke Beranda Publik</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- LAYAR 2: DASHBOARD PEMILIK LENGKAP (SETELAH LOGIN BERHASIL)         -->
+  <!-- =================================================================== -->
+  <div id="admin-dashboard-shell" class="hidden min-h-screen flex flex-col">
+    <!-- Topbar Admin -->
+    <header class="sticky top-0 z-40 bg-slate-900 text-white border-b border-slate-800 shadow-md">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center font-extrabold">
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-base sm:text-lg font-extrabold">NusaIklan.id — Ruang Kendali Pemilik</span>
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">ADMIN AKTIF</span>
+            </div>
+            <p class="text-[11px] text-slate-400" id="logged-in-admin-email">Login sebagai: nusaiklan85@gmail.com</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <a
+            href="./index.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold inline-flex items-center gap-1.5"
+          >
+            <i data-lucide="external-link" class="w-3.5 h-3.5 text-sky-400"></i>
+            <span>Lihat Website Publik</span>
+          </a>
+          <button
+            type="button"
+            onclick="handleAdminLogout()"
+            class="px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold inline-flex items-center gap-1.5"
+          >
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+            <span>Keluar</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Sub-Navigasi Tab Admin -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <button type="button" id="subtab-btn-ads" onclick="switchAdminSubtab('ads')" class="admin-subtab-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 whitespace-nowrap inline-flex items-center gap-1.5">
+          <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+          <span>Moderasi Iklan</span>
+        </button>
+        <button type="button" id="subtab-btn-sponsor" onclick="switchAdminSubtab('sponsor')" class="admin-subtab-btn px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:bg-white/10 whitespace-nowrap inline-flex items-center gap-1.5">
+          <i data-lucide="megaphone" class="w-3.5 h-3.5"></i>
+          <span>Editor Banner Sponsor &amp; Harga</span>
+        </button>
+        <button type="button" id="subtab-btn-agents" onclick="switchAdminSubtab('agents')" class="admin-subtab-btn px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:bg-white/10 whitespace-nowrap inline-flex items-center gap-1.5">
+          <i data-lucide="badge-check" class="w-3.5 h-3.5"></i>
+          <span>Verifikasi Akun Agen</span>
+        </button>
+        <button type="button" id="subtab-btn-tools" onclick="switchAdminSubtab('tools')" class="admin-subtab-btn px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:bg-white/10 whitespace-nowrap inline-flex items-center gap-1.5">
+          <i data-lucide="calculator" class="w-3.5 h-3.5"></i>
+          <span>Simulasi Bisnis &amp; SEO</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Konten Utama Admin -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+      <!-- KPI Platform -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4" id="admin-kpi-cards"></div>
+
+      <!-- ================================================================= -->
+      <!-- SUBTAB A: MODERASI SEMUA IKLAN                                    -->
+      <!-- ================================================================= -->
+      <section id="subtab-ads" class="space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="p-4 sm:p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base font-extrabold text-slate-900">Moderasi Semua Iklan Aktif</h2>
+              <p class="text-xs text-slate-500">Ubah paket tayang iklan ke <strong>Gratis</strong>, <strong>Sorot</strong>, atau <strong>Juragan Pro</strong> secara langsung, atau hapus iklan spam.</p>
+            </div>
+            <button
+              type="button"
+              onclick="seedSampleAdsToDatabase()"
+              class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold inline-flex items-center gap-1.5 self-start sm:self-auto"
+            >
+              <i data-lucide="database" class="w-3.5 h-3.5 text-amber-400"></i>
+              <span>Isi 6 Data Contoh</span>
+            </button>
+          </div>
+          <div id="admin-all-ads-list" class="divide-y divide-slate-100"></div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- SUBTAB B: EDITOR SLOT BANNER SPONSOR LIVE & HARGA PAKET           -->
+      <!-- ================================================================= -->
+      <section id="subtab-sponsor" class="hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Form Editor -->
+          <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+              <div>
+                <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Editor Slot Banner Sponsor Live</h2>
+                <p class="text-xs text-slate-500">Atur tampilan banner halaman utama serta daftar harga paket promosi dan sponsor.</p>
+              </div>
+              <label class="inline-flex items-center gap-2 cursor-pointer bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">
+                <input type="checkbox" id="sp-is-active" checked onchange="updateSponsorLivePreview()" class="w-4 h-4 accent-blue-800 rounded" />
+                <span class="text-xs font-bold text-slate-800">Tampilkan Banner</span>
+              </label>
+            </div>
+
+            <form onsubmit="saveSponsorAndPricing(event)" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label for="sp-badge-text" class="block text-xs font-bold text-slate-700 mb-1">Label Badge Atas</label>
+                  <input type="text" id="sp-badge-text" oninput="updateSponsorLivePreview()" class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl" />
+                </div>
+                <div>
+                  <label for="sp-cta-text" class="block text-xs font-bold text-slate-700 mb-1">Teks Tombol CTA</label>
+                  <input type="text" id="sp-cta-text" oninput="updateSponsorLivePreview()" class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl" />
+                </div>
+              </div>
+
+              <div>
+                <label for="sp-title" class="block text-xs font-bold text-slate-700 mb-1">Judul Banner Sponsor</label>
+                <input type="text" id="sp-title" oninput="updateSponsorLivePreview()" class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl" />
+              </div>
+
+              <div>
+                <label for="sp-subtitle" class="block text-xs font-bold text-slate-700 mb-1">Subjudul / Deskripsi Singkat</label>
+                <textarea id="sp-subtitle" rows="2" oninput="updateSponsorLivePreview()" class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl"></textarea>
+              </div>
+
+              <div>
+                <label for="sp-target-url" class="block text-xs font-bold text-slate-700 mb-1">Tautan Tujuan Sponsor (Kosongkan jika tombol membuka form penawaran sponsor)</label>
+                <input type="url" id="sp-target-url" oninput="updateSponsorLivePreview()" placeholder="https://website-sponsor.com/promo" class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl" />
+              </div>
+
+              <!-- Unggah Gambar Banner -->
+              <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <label class="text-xs font-bold text-slate-700">Gambar Banner Sponsor (Opsional)</label>
+                  <div class="flex items-center gap-2">
+                    <button type="button" onclick="clearSponsorBannerImage()" class="px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-[11px] font-semibold">
+                      Hapus Gambar
+                    </button>
+                    <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-blue-800 hover:bg-blue-900 text-white text-[11px] font-bold">
+                      <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                      <span>Unggah Banner</span>
+                      <input type="file" accept="image/*" onchange="handleSponsorImageUpload(event)" class="hidden" />
+                    </label>
+                  </div>
+                </div>
+                <input type="text" id="sp-image-url" oninput="updateSponsorLivePreview()" placeholder="Atau tempel URL gambar banner (https://...)" class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg" />
+              </div>
+
+              <!-- Pengaturan Harga Paket Promosi & Sponsor -->
+              <div class="pt-3 border-t border-slate-200 space-y-3.5">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-blue-900">Pengaturan Harga Paket Tayang &amp; Slot Sponsor</h3>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div>
+                    <label for="sp-highlight-price" class="block text-xs font-bold text-slate-700 mb-1">Harga Paket Sundul / Sorot (Rp)</label>
+                    <input type="number" id="sp-highlight-price" min="1000" step="1000" oninput="updateSponsorLivePreview()" class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl font-bold" />
+                  </div>
+                  <div>
+                    <label for="sp-pro-price" class="block text-xs font-bold text-slate-700 mb-1">Harga Paket Juragan Pro (Rp)</label>
+                    <input type="number" id="sp-pro-price" min="1000" step="1000" oninput="updateSponsorLivePreview()" class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl font-bold" />
+                  </div>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-blue-50/60 border border-blue-200 space-y-2.5">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label for="sp-leaderboard-price" class="block text-xs font-bold text-slate-800 mb-1">Harga Banner Leaderboard Utama</label>
+                      <input type="text" id="sp-leaderboard-price" oninput="updateSponsorLivePreview()" class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg font-bold text-blue-900" />
+                    </div>
+                    <div>
+                      <label for="sp-leaderboard-desc" class="block text-xs font-bold text-slate-800 mb-1">Keterangan Leaderboard</label>
+                      <input type="text" id="sp-leaderboard-desc" oninput="updateSponsorLivePreview()" class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg" />
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                    <div>
+                      <label for="sp-exclusive-price" class="block text-xs font-bold text-slate-800 mb-1">Harga Sponsor Eksklusif Kategori</label>
+                      <input type="text" id="sp-exclusive-price" oninput="updateSponsorLivePreview()" class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg font-bold text-blue-900" />
+                    </div>
+                    <div>
+                      <label for="sp-exclusive-desc" class="block text-xs font-bold text-slate-800 mb-1">Keterangan Sponsor Eksklusif</label>
+                      <input type="text" id="sp-exclusive-desc" oninput="updateSponsorLivePreview()" class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                id="save-sponsor-btn"
+                class="w-full py-3 rounded-xl bg-blue-800 hover:bg-blue-900 text-white text-xs sm:text-sm font-bold shadow-md inline-flex items-center justify-center gap-2"
+              >
+                <i data-lucide="save" class="w-4 h-4"></i>
+                <span>Simpan &amp; Terapkan ke Halaman Utama</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Kolom Live Preview -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4 sticky top-28">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 inline-flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                  Live Preview Tampilan Publik
+                </span>
+                <span id="preview-status-pill" class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800">AKTIF TAYANG</span>
+              </div>
+
+              <!-- Preview Kartu Banner -->
+              <div id="sponsor-live-preview-box" class="rounded-2xl bg-white border border-dashed border-slate-300 p-4 shadow-sm"></div>
+
+              <!-- Preview Daftar Harga Paket -->
+              <div class="border-t border-slate-100 pt-3.5 space-y-2">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Pratinjau Daftar Harga di Website:</p>
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex justify-between items-center text-xs">
+                  <span class="font-semibold text-slate-700">Sundul / Sorot</span>
+                  <span id="prev-price-hl" class="font-extrabold text-amber-700">Rp 25.000</span>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex justify-between items-center text-xs">
+                  <span class="font-semibold text-slate-700">Juragan Pro</span>
+                  <span id="prev-price-pro" class="font-extrabold text-blue-900">Rp 75.000</span>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-0.5 text-xs">
+                  <div class="flex justify-between items-center">
+                    <span class="font-bold text-slate-900">Banner Leaderboard Utama</span>
+                    <span id="prev-price-lb" class="font-extrabold text-blue-800">Rp 1.500.000 / mgg</span>
+                  </div>
+                  <p id="prev-desc-lb" class="text-[11px] text-slate-500">Tampil di bawah Spotlight Utama pada semua kategori</p>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-0.5 text-xs">
+                  <div class="flex justify-between items-center">
+                    <span class="font-bold text-slate-900">Sponsor Eksklusif Kategori</span>
+                    <span id="prev-price-ex" class="font-extrabold text-blue-800">Rp 3.500.000 / bln</span>
+                  </div>
+                  <p id="prev-desc-ex" class="text-[11px] text-slate-500">Banner + Widget Simulasi Pembiayaan KPR/Leasing</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- SUBTAB C: MANAJEMEN VERIFIKASI AKUN AGEN (verified_agents)        -->
+      <!-- ================================================================= -->
+      <section id="subtab-agents" class="hidden space-y-5">
+        <!-- Form Tambah Agen Terverifikasi Secara Manual -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <div class="mb-3">
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Tambah Akun Agen Terverifikasi Secara Manual</h2>
+            <p class="text-xs text-slate-500">Masukkan nomor WhatsApp agen/perusahaan. Seluruh iklan aktif maupun iklan baru dari nomor tersebut otomatis mendapatkan lencana biru <strong>AGEN TERVERIFIKASI</strong>.</p>
+          </div>
+          <form onsubmit="addManualVerifiedAgent(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <input type="text" id="new-agent-name" required placeholder="Nama Agen / Kantor Properti / Dealer" class="px-3.5 py-2.5 text-xs sm:text-sm border border-slate-300 rounded-xl" />
+            <input type="tel" id="new-agent-wa" required placeholder="Nomor WhatsApp (cth: 081234567890)" class="px-3.5 py-2.5 text-xs sm:text-sm border border-slate-300 rounded-xl" />
+            <input type="text" id="new-agent-city" placeholder="Kota (cth: Jakarta)" class="px-3.5 py-2.5 text-xs sm:text-sm border border-slate-300 rounded-xl" />
+            <button type="submit" class="px-4 py-2.5 rounded-xl bg-blue-800 hover:bg-blue-900 text-white text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-1.5 shadow-sm">
+              <i data-lucide="badge-check" class="w-4 h-4"></i>
+              <span>Verifikasi &amp; Simpan Agen</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Daftar Pengiklan Dikelompokkan Berdasarkan Nomor WhatsApp -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="p-4 sm:p-5 border-b border-slate-100">
+            <h3 class="text-base font-bold text-slate-900">Daftar Akun Pengiklan (Dikelompokkan per Nomor WhatsApp)</h3>
+            <p class="text-xs text-slate-500">Klik <strong>Verifikasi Agen</strong> untuk menyematkan lencana biru <strong>AGEN TERVERIFIKASI</strong> ke seluruh iklan milik nomor WhatsApp tersebut.</p>
+          </div>
+          <div id="agents-grouped-list" class="divide-y divide-slate-100"></div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- SUBTAB D: SIMULASI PENDAPATAN & GENERATOR SEO JSON-LD             -->
+      <!-- ================================================================= -->
+      <section id="subtab-tools" class="hidden space-y-6">
+        <div class="bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white rounded-2xl p-5 sm:p-7 shadow-xl">
+          <div class="pb-5 border-b border-white/10">
+            <h3 class="text-lg sm:text-xl font-extrabold">Kalkulator Potensi Pendapatan Website Iklan Baris</h3>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1">Simulasi omzet bulanan dari Paket Sundul/Pro, AdSense/Banner, dan Komisi Leads.</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-6">
+            <div class="lg:col-span-7 space-y-4">
+              <div class="bg-white/5 rounded-xl p-4 border border-white/10">
+                <div class="flex justify-between items-center mb-2">
+                  <label for="sim-visitors" class="text-xs sm:text-sm font-semibold text-slate-200">Pengunjung Unik Harian</label>
+                  <span id="sim-visitors-val" class="text-sm font-extrabold text-amber-400">15.000 / hari</span>
+                </div>
+                <input type="range" id="sim-visitors" min="1000" max="100000" step="1000" value="15000" oninput="updateProfitSimulator()" class="w-full cursor-pointer" />
+              </div>
+
+              <div class="bg-white/5 rounded-xl p-4 border border-white/10">
+                <div class="flex justify-between items-center mb-2">
+                  <label for="sim-upgrade-rate" class="text-xs sm:text-sm font-semibold text-slate-200">Persentase Pengiklan Beli Paket Berbayar</label>
+                  <span id="sim-upgrade-rate-val" class="text-sm font-extrabold text-amber-400">4.5%</span>
+                </div>
+                <input type="range" id="sim-upgrade-rate" min="1" max="15" step="0.5" value="4.5" oninput="updateProfitSimulator()" class="w-full cursor-pointer" />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="bg-white/5 rounded-xl p-4 border border-white/10">
+                  <div class="flex justify-between items-center mb-2">
+                    <label for="sim-price" class="text-xs font-semibold text-slate-200">Rata-rata Paket Sorot</label>
+                    <span id="sim-price-val" class="text-xs sm:text-sm font-extrabold text-amber-400">Rp 35.000</span>
+                  </div>
+                  <input type="range" id="sim-price" min="15000" max="100000" step="5000" value="35000" oninput="updateProfitSimulator()" class="w-full cursor-pointer" />
+                </div>
+
+                <div class="bg-white/5 rounded-xl p-4 border border-white/10">
+                  <div class="flex justify-between items-center mb-2">
+                    <label for="sim-rpm" class="text-xs font-semibold text-slate-200">RPM AdSense / Banner</label>
+                    <span id="sim-rpm-val" class="text-xs sm:text-sm font-extrabold text-emerald-400">Rp 12.000</span>
+                  </div>
+                  <input type="range" id="sim-rpm" min="5000" max="40000" step="1000" value="12000" oninput="updateProfitSimulator()" class="w-full cursor-pointer" />
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 bg-white text-slate-900 rounded-2xl p-5 flex flex-col justify-between shadow-lg">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Estimasi Pendapatan Kotor / Bulan</span>
+                <div id="sim-total-revenue" class="text-2xl sm:text-3xl font-extrabold text-blue-900 mt-1">Rp 45.675.000</div>
+                <p id="sim-monthly-stats" class="text-xs text-slate-500 mt-1"></p>
+
+                <div class="space-y-3 mt-5 pt-4 border-t border-slate-100">
+                  <div>
+                    <div class="flex justify-between text-xs font-semibold mb-1">
+                      <span class="text-slate-700">Paket Sundul &amp; Juragan Pro</span>
+                      <span id="sim-rev-boost" class="font-bold text-slate-900"></span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                      <div id="bar-rev-boost" class="h-full bg-amber-500 rounded-full" style="width: 47%"></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-xs font-semibold mb-1">
+                      <span class="text-slate-700">Google AdSense &amp; Banner Sponsor</span>
+                      <span id="sim-rev-ads" class="font-bold text-slate-900"></span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                      <div id="bar-rev-ads" class="h-full bg-blue-800 rounded-full" style="width: 41%"></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-xs font-semibold mb-1">
+                      <span class="text-slate-700">Komisi Leads KPR &amp; Leasing</span>
+                      <span id="sim-rev-aff" class="font-bold text-slate-900"></span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                      <div id="bar-rev-aff" class="h-full bg-emerald-600 rounded-full" style="width: 12%"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Generator SEO & JSON-LD -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Generator Live SEO &amp; JSON-LD Schema.org</h3>
+              <p class="text-xs text-slate-500">Pratinjau hasil pencarian Google dan kode struktur data untuk setiap iklan.</p>
+            </div>
+            <select
+              id="seo-ad-selector"
+              onchange="renderSeoInspector(this.value)"
+              class="w-full md:w-80 text-xs sm:text-sm font-medium bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-800"
+            ></select>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div class="lg:col-span-6 p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+              <div id="serp-breadcrumb" class="text-[11px] text-slate-500 truncate"></div>
+              <h4 id="serp-title" class="text-base font-medium text-[#1a0dab] leading-snug"></h4>
+              <div id="serp-rich-meta" class="text-xs text-emerald-700 font-medium"></div>
+              <p id="serp-description" class="text-xs text-slate-600 leading-relaxed"></p>
+              <div id="seo-canonical-url" class="mt-2 p-2 rounded bg-slate-900 text-emerald-400 font-mono text-[11px] break-all"></div>
+            </div>
+            <div class="lg:col-span-6 bg-slate-900 text-slate-100 rounded-xl p-4">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold text-amber-400">JSON-LD Schema.org</span>
+                <button type="button" onclick="copySchemaCode()" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-xs font-semibold">Salin Kode</button>
+              </div>
+              <pre id="seo-json-ld-output" class="text-[11px] font-mono text-sky-300 overflow-x-auto max-h-48"></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ADMIN APPLICATION ==================== -->
+  <script>
+    const SITE_CONFIG = {
+      siteName: 'NusaIklan.id',
+      adminEmail: 'nusaiklan85@gmail.com',
+      adminWhatsApp: '6282330429499',
+      supabaseUrl: 'https://tqzclgnqphoawbieyyev.supabase.co',
+      supabaseAnonKey: 'sb_publishable_2uUINlOppTRyND_nDwIy0w_F78cN2nh'
+    };
+
+    const STORAGE_KEY = 'nusaiklan_listings_v2';
+    const SPONSOR_STORAGE_KEY = 'nusaiklan_sponsor_banner_v1';
+    const VERIFIED_AGENTS_STORAGE_KEY = 'nusaiklan_verified_agents_v1';
+
+    const DEFAULT_SPONSOR_CONFIG = {
+      id: 1,
+      is_active: true,
+      badge_text: 'Slot Banner Sponsor',
+      title: 'Promosikan Brand, Properti, Leasing, atau Toko Anda di Halaman Utama!',
+      subtitle: 'Tampil eksklusif di tengah ribuan pencari properti, otomotif, jasa, dan pelaku UMKM.',
+      cta_text: 'Pasang Banner di Sini',
+      target_url: '',
+      image_url: '',
+      highlight_price: 25000,
+      pro_price: 75000,
+      leaderboard_price_text: 'Rp 1.500.000 / mgg',
+      leaderboard_desc: 'Tampil di bawah Spotlight Utama pada semua kategori',
+      exclusive_price_text: 'Rp 3.500.000 / bln',
+      exclusive_desc: 'Banner + Widget Simulasi Pembiayaan KPR/Leasing'
+    };
+
+    const supabaseClient = (SITE_CONFIG.supabaseUrl && SITE_CONFIG.supabaseAnonKey && window.supabase)
+      ? window.supabase.createClient(SITE_CONFIG.supabaseUrl, SITE_CONFIG.supabaseAnonKey)
+      : null;
+
+    let adsState = [];
+    let sponsorConfig = { ...DEFAULT_SPONSOR_CONFIG };
+    let verifiedAgentsMap = new Map();
+    let isAdminAuthenticated = false;
+
+    function formatRupiah(num) {
+      return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
+    }
+
+    function normalizeWaNumber(rawPhone) {
+      let clean = String(rawPhone || '').replace(/[^0-9]/g, '');
+      if (clean.startsWith('0')) clean = '62' + clean.slice(1);
+      if (!clean.startsWith('62') && clean.length > 5) clean = '62' + clean;
+      return clean || SITE_CONFIG.adminWhatsApp;
+    }
+
+    function slugify(text) {
+      return text.toString().toLowerCase().trim()
+        .replace(/[^a-z0-9\s-]/g, '')
+        .replace(/\s+/g, '-')
+        .replace(/-+/g, '-');
+    }
+
+    function getFallbackSvgUrl(category) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+        <rect width="800" height="450" fill="#DBEAFE"/>
+        <text x="400" y="225" font-family="Inter, sans-serif" font-size="24" font-weight="800" fill="#1E40AF" text-anchor="middle">${(category || 'IKLAN').toUpperCase()}</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const styles = {
+        success: 'bg-slate-900 text-white border-emerald-500',
+        gold: 'bg-amber-950 text-amber-50 border-amber-400',
+        info: 'bg-blue-950 text-white border-blue-400',
+        warning: 'bg-rose-950 text-white border-rose-500'
+      };
+      const toastEl = document.createElement('div');
+      toastEl.className = `pointer-events-auto flex items-start gap-2.5 p-3.5 rounded-xl border-l-4 shadow-xl text-xs sm:text-sm ${styles[type] || styles.success}`;
+      toastEl.innerHTML = `<div class="flex-1 leading-snug">${message}</div>`;
+      container.appendChild(toastEl);
+      setTimeout(() => {
+        toastEl.style.opacity = '0';
+        setTimeout(() => toastEl.remove(), 300);
+      }, 4000);
+    }
+
+    // =========================================================================
+    // 1. AUTENTIKASI ADMIN TERPISAH (SUPABASE AUTH)
+    // =========================================================================
+    async function checkAdminAuthSession() {
+      if (!supabaseClient) return;
+      const { data: { session } } = await supabaseClient.auth.getSession();
+      const email = session?.user?.email?.toLowerCase() || '';
+      if (session && email === SITE_CONFIG.adminEmail.trim().toLowerCase()) {
+        isAdminAuthenticated = true;
+        document.getElementById('logged-in-admin-email').textContent = `Login sebagai: ${session.user.email}`;
+        showDashboardShell();
+        await initAdminData();
+      } else {
+        isAdminAuthenticated = false;
+        showLoginScreen();
+      }
+    }
+
+    function showLoginScreen() {
+      document.getElementById('admin-login-screen').classList.remove('hidden');
+      document.getElementById('admin-dashboard-shell').classList.add('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function showDashboardShell() {
+      document.getElementById('admin-login-screen').classList.add('hidden');
+      document.getElementById('admin-dashboard-shell').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    async function handleAdminLogin(event) {
+      event.preventDefault();
+      const email = document.getElementById('login-email').value.trim();
+      const password = document.getElementById('login-password').value;
+      const btn = document.getElementById('login-submit-btn');
+
+      if (email.toLowerCase() !== SITE_CONFIG.adminEmail.trim().toLowerCase()) {
+        showToast('Email tidak terdaftar sebagai pemilik platform.', 'warning');
+        return;
+      }
+
+      const origHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.textContent = 'Memverifikasi akun...';
+
+      try {
+        const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+        if (error) {
+          showToast('Login gagal: ' + error.message, 'warning');
+          return;
+        }
+        if (data?.user?.email?.toLowerCase() === SITE_CONFIG.adminEmail.trim().toLowerCase()) {
+          isAdminAuthenticated = true;
+          document.getElementById('logged-in-admin-email').textContent = `Login sebagai: ${data.user.email}`;
+          showDashboardShell();
+          await initAdminData();
+          showToast('Selamat datang di Panel Pemilik NusaIklan.id!', 'success');
+        }
+      } catch (err) {
+        showToast('Kesalahan jaringan: ' + err.message, 'warning');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+        if (window.lucide) lucide.createIcons();
+      }
+    }
+
+    async function handleAdminLogout() {
+      if (supabaseClient) {
+        await supabaseClient.auth.signOut();
+      }
+      isAdminAuthenticated = false;
+      showLoginScreen();
+      showToast('Anda telah keluar dari Panel Pemilik.', 'info');
+    }
+
+    function switchAdminSubtab(tab) {
+      ['ads', 'sponsor', 'agents', 'tools'].forEach(name => {
+        const panel = document.getElementById(`subtab-${name}`);
+        const btn = document.getElementById(`subtab-btn-${name}`);
+        if (!panel || !btn) return;
+        if (name === tab) {
+          panel.classList.remove('hidden');
+          btn.className = 'admin-subtab-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 whitespace-nowrap inline-flex items-center gap-1.5';
+        } else {
+          panel.classList.add('hidden');
+          btn.className = 'admin-subtab-btn px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:bg-white/10 whitespace-nowrap inline-flex items-center gap-1.5';
+        }
+      });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 2. MUAT DATA IKLAN, SPONSOR BANNERS, & VERIFIED AGENTS
+    // =========================================================================
+    async function initAdminData() {
+      await Promise.all([loadAdsAdmin(), loadSponsorConfigAdmin(), loadVerifiedAgentsAdmin()]);
+      renderAdminKpi();
+      renderAdsModerationList();
+      populateSponsorEditorForm();
+      renderVerifiedAgentsList();
+      updateProfitSimulator();
+      populateSeoSelector();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    async function loadAdsAdmin() {
+      if (supabaseClient) {
+        const { data, error } = await supabaseClient.from('ads').select('*').order('created_at', { ascending: false });
+        if (!error && Array.isArray(data)) {
+          adsState = data.map(row => ({
+            id: row.id,
+            title: row.title,
+            category: row.category,
+            city: row.city,
+            price: Number(row.price || 0),
+            tier: row.tier || 'free',
+            verified: Boolean(row.verified),
+            seller: row.seller,
+            whatsapp: normalizeWaNumber(row.whatsapp),
+            createdAt: row.created_at ? new Date(row.created_at).getTime() : Date.now(),
+            views: Number(row.views || 0),
+            waClicks: Number(row.wa_clicks || 0),
+            image: row.image || getFallbackSvgUrl(row.category),
+            description: row.description || ''
+          }));
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(adsState));
+          return;
+        }
+      }
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        adsState = raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        adsState = [];
+      }
+    }
+
+    async function loadSponsorConfigAdmin() {
+      try {
+        const localSp = localStorage.getItem(SPONSOR_STORAGE_KEY);
+        if (localSp) sponsorConfig = { ...DEFAULT_SPONSOR_CONFIG, ...JSON.parse(localSp) };
+      } catch (e) {}
+
+      if (supabaseClient) {
+        const { data, error } = await supabaseClient.from('sponsor_banners').select('*').eq('id', 1).maybeSingle();
+        if (!error && data) {
+          sponsorConfig = { ...DEFAULT_SPONSOR_CONFIG, ...data };
+          localStorage.setItem(SPONSOR_STORAGE_KEY, JSON.stringify(sponsorConfig));
+        }
+      }
+    }
+
+    async function loadVerifiedAgentsAdmin() {
+      verifiedAgentsMap.clear();
+      try {
+        const localAg = localStorage.getItem(VERIFIED_AGENTS_STORAGE_KEY);
+        if (localAg) {
+          const parsed = JSON.parse(localAg);
+          if (Array.isArray(parsed)) {
+            parsed.forEach(a => verifiedAgentsMap.set(normalizeWaNumber(a.whatsapp), a));
+          }
+        }
+      } catch (e) {}
+
+      if (supabaseClient) {
+        const { data, error } = await supabaseClient.from('verified_agents').select('*');
+        if (!error && Array.isArray(data)) {
+          verifiedAgentsMap.clear();
+          data.forEach(a => verifiedAgentsMap.set(normalizeWaNumber(a.whatsapp), a));
+          localStorage.setItem(VERIFIED_AGENTS_STORAGE_KEY, JSON.stringify(data));
+        }
+      }
+    }
+
+    // =========================================================================
+    // 3. KPI & MODERASI IKLAN
+    // =========================================================================
+    function renderAdminKpi() {
+      const totalViews = adsState.reduce((sum, ad) => sum + ad.views, 0);
+      const totalWa = adsState.reduce((sum, ad) => sum + ad.waClicks, 0);
+      const paidAds = adsState.filter(ad => ad.tier !== 'free').length;
+      const verifiedCount = Array.from(verifiedAgentsMap.values()).filter(a => a.is_verified).length;
+
+      document.getElementById('admin-kpi-cards').innerHTML = `
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <span class="text-xs font-semibold text-slate-500">Total Iklan Aktif</span>
+          <div class="text-2xl font-extrabold text-slate-900 mt-1">${adsState.length}</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <span class="text-xs font-semibold text-slate-500">Iklan Spotlight / Sorot</span>
+          <div class="text-2xl font-extrabold text-amber-600 mt-1">${paidAds}</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <span class="text-xs font-semibold text-slate-500">Agen Terverifikasi</span>
+          <div class="text-2xl font-extrabold text-blue-800 mt-1">${verifiedCount}</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <span class="text-xs font-semibold text-slate-500">Tayangan / Klik WA</span>
+          <div class="text-lg font-extrabold text-emerald-700 mt-1">${totalViews.toLocaleString('id-ID')} / ${totalWa.toLocaleString('id-ID')}</div>
+        </div>
+      `;
+    }
+
+    function renderAdsModerationList() {
+      const container = document.getElementById('admin-all-ads-list');
+      if (adsState.length === 0) {
+        container.innerHTML = `<div class="p-8 text-center text-sm text-slate-500">Belum ada iklan di database. Klik <strong>Isi 6 Data Contoh</strong> untuk mengisi data awal.</div>`;
+        return;
+      }
+
+      container.innerHTML = adsState.map(ad => {
+        const agentRec = verifiedAgentsMap.get(normalizeWaNumber(ad.whatsapp));
+        const isVerified = Boolean(ad.verified) || Boolean(agentRec && agentRec.is_verified);
+        return `
+          <div class="p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 hover:bg-slate-50">
+            <div class="flex items-start sm:items-center gap-3.5 min-w-0">
+              <img src="${ad.image}" alt="${ad.title}" onerror="this.onerror=null;this.src='${getFallbackSvgUrl(ad.category)}';" class="w-20 h-14 rounded-xl object-cover border border-slate-200 shrink-0" />
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase ${ad.tier === 'pro' ? 'bg-blue-100 text-blue-800' : ad.tier === 'highlight' ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-600'}">${ad.tier}</span>
+                  ${isVerified ? '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-800 text-white">AGEN TERVERIFIKASI</span>' : ''}
+                  <span class="text-[11px] text-slate-500">#${ad.id} • ${ad.seller} (+${ad.whatsapp})</span>
+                </div>
+                <h4 class="text-sm font-bold text-slate-900 truncate">${ad.title}</h4>
+                <div class="text-xs text-slate-600 mt-0.5">${formatRupiah(ad.price)} • ${ad.city} • ${ad.views} views</div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button type="button" onclick="adminSetAdTier(${ad.id}, 'free')" class="px-2.5 py-1.5 rounded-lg border text-xs font-semibold ${ad.tier === 'free' ? 'bg-slate-800 text-white' : 'border-slate-200 text-slate-600'}">Gratis</button>
+              <button type="button" onclick="adminSetAdTier(${ad.id}, 'highlight')" class="px-2.5 py-1.5 rounded-lg border text-xs font-semibold ${ad.tier === 'highlight' ? 'bg-amber-500 text-slate-950' : 'border-slate-200 text-slate-600'}">Sorot</button>
+              <button type="button" onclick="adminSetAdTier(${ad.id}, 'pro')" class="px-2.5 py-1.5 rounded-lg border text-xs font-semibold ${ad.tier === 'pro' ? 'bg-blue-800 text-white' : 'border-slate-200 text-slate-600'}">Juragan Pro</button>
+              <button type="button" onclick="deleteAdAdmin(${ad.id})" class="p-2 rounded-lg border border-rose-200 bg-rose-50 text-rose-600 hover:bg-rose-100" title="Hapus Iklan">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    async function adminSetAdTier(adId, newTier) {
+      const ad = adsState.find(item => String(item.id) === String(adId));
+      if (!ad) return;
+      ad.tier = newTier;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(adsState));
+
+      if (supabaseClient) {
+        const { error } = await supabaseClient.from('ads').update({ tier: newTier }).eq('id', ad.id);
+        if (error) {
+          showToast('Gagal update di Supabase: ' + error.message, 'warning');
+          return;
+        }
+      }
+      renderAdminKpi();
+      renderAdsModerationList();
+      showToast(`Status iklan #${ad.id} diubah menjadi ${newTier.toUpperCase()}.`, 'gold');
+    }
+
+    async function deleteAdAdmin(adId) {
+      const ad = adsState.find(item => String(item.id) === String(adId));
+      if (!ad || !confirm(`Hapus iklan "${ad.title}" secara permanen?`)) return;
+
+      if (supabaseClient) {
+        const { error } = await supabaseClient.from('ads').delete().eq('id', ad.id);
+        if (error) {
+          showToast('Gagal menghapus di Supabase: ' + error.message, 'warning');
+          return;
+        }
+      }
+      adsState = adsState.filter(item => String(item.id) !== String(adId));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(adsState));
+      renderAdminKpi();
+      renderAdsModerationList();
+      renderVerifiedAgentsList();
+      showToast('Iklan berhasil dihapus.', 'info');
+    }
+
+    async function seedSampleAdsToDatabase() {
+      const samples = [
+        {
+          title: 'Rumah Minimalis 2 Lantai Siap Huni Dekat Stasiun MRT Lebak Bulus',
+          category: 'Properti',
+          city: 'Jakarta',
+          price: 1450000000,
+          tier: 'pro',
+          verified: true,
+          seller: 'Griya Mandiri Properti',
+          whatsapp: '6281211112222',
+          views: 1248,
+          wa_clicks: 68,
+          image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80',
+          description: 'Rumah siap huni desain tropis modern di Jakarta Selatan, SHM & IMB lengkap, carport 2 mobil.',
+          specs: { 'Sertifikat': 'SHM', 'Kamar Tidur': '3 + 1' }
+        },
+        {
+          title: 'Toyota Innova Zenix Hybrid Q Modellista 2024 KM Rendah Tangan 1',
+          category: 'Otomotif',
+          city: 'Surabaya',
+          price: 545000000,
+          tier: 'highlight',
+          verified: false,
+          seller: 'Kertajaya Auto Gallery',
+          whatsapp: '6281333445566',
+          views: 982,
+          wa_clicks: 52,
+          image: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=80',
+          description: 'Unit simpanan istimewa servis rutin Auto2000, bebas tabrak dan banjir.',
+          specs: { 'Tahun': '2024', 'Transmisi': 'CVT' }
+        }
+      ];
+      if (!supabaseClient) return;
+      const { error } = await supabaseClient.from('ads').insert(samples);
+      if (error) {
+        showToast('Gagal mengisi data contoh: ' + error.message, 'warning');
+      } else {
+        showToast('Data contoh berhasil ditambahkan ke database!', 'success');
+        await initAdminData();
+      }
+    }
+
+    // =========================================================================
+    // 4. EDITOR SLOT BANNER SPONSOR LIVE & HARGA PAKET (sponsor_banners)
+    // =========================================================================
+    function populateSponsorEditorForm() {
+      document.getElementById('sp-is-active').checked = Boolean(sponsorConfig.is_active);
+      document.getElementById('sp-badge-text').value = sponsorConfig.badge_text || '';
+      document.getElementById('sp-cta-text').value = sponsorConfig.cta_text || '';
+      document.getElementById('sp-title').value = sponsorConfig.title || '';
+      document.getElementById('sp-subtitle').value = sponsorConfig.subtitle || '';
+      document.getElementById('sp-target-url').value = sponsorConfig.target_url || '';
+      document.getElementById('sp-image-url').value = sponsorConfig.image_url || '';
+      document.getElementById('sp-highlight-price').value = sponsorConfig.highlight_price || 25000;
+      document.getElementById('sp-pro-price').value = sponsorConfig.pro_price || 75000;
+      document.getElementById('sp-leaderboard-price').value = sponsorConfig.leaderboard_price_text || 'Rp 1.500.000 / mgg';
+      document.getElementById('sp-leaderboard-desc').value = sponsorConfig.leaderboard_desc || 'Tampil di bawah Spotlight Utama pada semua kategori';
+      document.getElementById('sp-exclusive-price').value = sponsorConfig.exclusive_price_text || 'Rp 3.500.000 / bln';
+      document.getElementById('sp-exclusive-desc').value = sponsorConfig.exclusive_desc || 'Banner + Widget Simulasi Pembiayaan KPR/Leasing';
+      updateSponsorLivePreview();
+    }
+
+    function clearSponsorBannerImage() {
+      document.getElementById('sp-image-url').value = '';
+      updateSponsorLivePreview();
+    }
+
+    function handleSponsorImageUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file || !file.type.startsWith('image/')) {
+        showToast('Pilih file gambar banner (JPG, PNG, WebP).', 'warning');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const maxWidth = 900;
+          let width = img.width;
+          let height = img.height;
+          if (width > maxWidth) {
+            height = Math.round((height * maxWidth) / width);
+            width = maxWidth;
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+          document.getElementById('sp-image-url').value = canvas.toDataURL('image/jpeg', 0.8);
+          updateSponsorLivePreview();
+          showToast('Gambar banner diunggah! Klik Simpan untuk menerapkan ke halaman utama.', 'info');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function updateSponsorLivePreview() {
+      const isActive = document.getElementById('sp-is-active').checked;
+      const badge = document.getElementById('sp-badge-text').value.trim() || 'Slot Banner Sponsor';
+      const title = document.getElementById('sp-title').value.trim() || 'Judul Banner Sponsor';
+      const subtitle = document.getElementById('sp-subtitle').value.trim() || 'Deskripsi singkat banner sponsor';
+      const cta = document.getElementById('sp-cta-text').value.trim() || 'Pasang Banner di Sini';
+      const imgUrl = document.getElementById('sp-image-url').value.trim();
+
+      const hlPrice = Number(document.getElementById('sp-highlight-price').value || 25000);
+      const proPrice = Number(document.getElementById('sp-pro-price').value || 75000);
+      const lbPrice = document.getElementById('sp-leaderboard-price').value.trim() || 'Rp 1.500.000 / mgg';
+      const lbDesc = document.getElementById('sp-leaderboard-desc').value.trim() || 'Tampil di bawah Spotlight Utama pada semua kategori';
+      const exPrice = document.getElementById('sp-exclusive-price').value.trim() || 'Rp 3.500.000 / bln';
+      const exDesc = document.getElementById('sp-exclusive-desc').value.trim() || 'Banner + Widget Simulasi Pembiayaan KPR/Leasing';
+
+      const pill = document.getElementById('preview-status-pill');
+      pill.textContent = isActive ? 'AKTIF TAYANG' : 'DISEMBUNYIKAN';
+      pill.className = isActive
+        ? 'px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800'
+        : 'px-2 py-0.5 rounded text-[10px] font-bold bg-slate-200 text-slate-600';
+
+      const previewBox = document.getElementById('sponsor-live-preview-box');
+      previewBox.style.opacity = isActive ? '1' : '0.45';
+      previewBox.innerHTML = `
+        <div class="space-y-3">
+          ${imgUrl ? `<img src="${imgUrl}" alt="Banner Preview" class="w-full h-28 rounded-xl object-cover border border-slate-200" />` : ''}
+          <div>
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-slate-200 text-slate-700">${badge}</span>
+            <h4 class="text-sm font-bold text-slate-900 mt-1.5">${title}</h4>
+            <p class="text-xs text-slate-500 mt-0.5">${subtitle}</p>
+          </div>
+          <div class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">
+            <span>${cta}</span>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('prev-price-hl').textContent = formatRupiah(hlPrice);
+      document.getElementById('prev-price-pro').textContent = formatRupiah(proPrice);
+      document.getElementById('prev-price-lb').textContent = lbPrice;
+      document.getElementById('prev-desc-lb').textContent = lbDesc;
+      document.getElementById('prev-price-ex').textContent = exPrice;
+      document.getElementById('prev-desc-ex').textContent = exDesc;
+    }
+
+    async function saveSponsorAndPricing(event) {
+      event.preventDefault();
+      const btn = document.getElementById('save-sponsor-btn');
+      const origHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan perubahan...';
+
+      const updatedPayload = {
+        id: 1,
+        is_active: document.getElementById('sp-is-active').checked,
+        badge_text: document.getElementById('sp-badge-text').value.trim(),
+        title: document.getElementById('sp-title').value.trim(),
+        subtitle: document.getElementById('sp-subtitle').value.trim(),
+        cta_text: document.getElementById('sp-cta-text').value.trim(),
+        target_url: document.getElementById('sp-target-url').value.trim(),
+        image_url: document.getElementById('sp-image-url').value.trim(),
+        highlight_price: Number(document.getElementById('sp-highlight-price').value || 25000),
+        pro_price: Number(document.getElementById('sp-pro-price').value || 75000),
+        leaderboard_price_text: document.getElementById('sp-leaderboard-price').value.trim(),
+        leaderboard_desc: document.getElementById('sp-leaderboard-desc').value.trim(),
+        exclusive_price_text: document.getElementById('sp-exclusive-price').value.trim(),
+        exclusive_desc: document.getElementById('sp-exclusive-desc').value.trim(),
+        updated_at: new Date().toISOString()
+      };
+
+      try {
+        sponsorConfig = { ...updatedPayload };
+        localStorage.setItem(SPONSOR_STORAGE_KEY, JSON.stringify(sponsorConfig));
+
+        if (supabaseClient) {
+          const { error } = await supabaseClient.from('sponsor_banners').upsert([updatedPayload], { onConflict: 'id' });
+          if (error) {
+            throw new Error(error.message);
+          }
+        }
+        showToast('Banner Sponsor & Daftar Harga berhasil disimpan dan langsung aktif di halaman utama!', 'success');
+      } catch (err) {
+        showToast('Gagal menyimpan ke Supabase (pastikan tabel sponsor_banners sudah dibuat): ' + err.message, 'warning');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+        if (window.lucide) lucide.createIcons();
+      }
+    }
+
+    // =========================================================================
+    // 5. MANAJEMEN VERIFIKASI AKUN AGEN (verified_agents)
+    // =========================================================================
+    function renderVerifiedAgentsList() {
+      const groupedMap = new Map();
+
+      // Masukkan semua agen dari tabel verified_agents terlebih dahulu
+      verifiedAgentsMap.forEach((agentRow, waKey) => {
+        groupedMap.set(waKey, {
+          whatsapp: waKey,
+          agentName: agentRow.agent_name || 'Agen Terdaftar',
+          city: agentRow.city || 'Indonesia',
+          isVerified: Boolean(agentRow.is_verified),
+          adCount: 0,
+          totalViews: 0
+        });
+      });
+
+      // Kelompokkan semua iklan berdasarkan nomor WhatsApp
+      adsState.forEach(ad => {
+        const waKey = normalizeWaNumber(ad.whatsapp);
+        if (!groupedMap.has(waKey)) {
+          groupedMap.set(waKey, {
+            whatsapp: waKey,
+            agentName: ad.seller || 'Pengiklan',
+            city: ad.city || 'Indonesia',
+            isVerified: Boolean(ad.verified),
+            adCount: 0,
+            totalViews: 0
+          });
+        }
+        const entry = groupedMap.get(waKey);
+        entry.adCount += 1;
+        entry.totalViews += Number(ad.views || 0);
+        if (ad.verified) entry.isVerified = true;
+      });
+
+      const container = document.getElementById('agents-grouped-list');
+      const entries = Array.from(groupedMap.values());
+
+      if (entries.length === 0) {
+        container.innerHTML = `<div class="p-8 text-center text-sm text-slate-500">Belum ada data pengiklan atau agen.</div>`;
+        return;
+      }
+
+      container.innerHTML = entries.map(agent => `
+        <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-slate-50">
+          <div class="flex items-start sm:items-center gap-3.5 min-w-0">
+            <div class="w-11 h-11 rounded-full ${agent.isVerified ? 'bg-blue-800 text-white' : 'bg-slate-200 text-slate-700'} flex items-center justify-center font-extrabold text-base shrink-0">
+              ${agent.agentName.charAt(0).toUpperCase()}
+            </div>
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <h4 class="text-sm font-bold text-slate-900 truncate">${agent.agentName}</h4>
+                ${agent.isVerified
+                  ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-blue-800 text-white"><i data-lucide="shield-check" class="w-3 h-3"></i> AGEN TERVERIFIKASI</span>'
+                  : '<span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-600">Reguler</span>'
+                }
+              </div>
+              <p class="text-xs text-slate-600 mt-0.5">
+                WhatsApp: <strong>+${agent.whatsapp}</strong> • Kota: ${agent.city} • <strong>${agent.adCount} Iklan</strong> (${agent.totalViews.toLocaleString('id-ID')} tayangan)
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            ${agent.isVerified ? `
+              <button
+                type="button"
+                onclick="toggleAgentVerification('${agent.whatsapp}', '${agent.agentName.replace(/'/g, "\\'")}', '${agent.city.replace(/'/g, "\\'")}', false)"
+                class="px-3.5 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition-colors"
+              >
+                Cabut Verifikasi
+              </button>
+            ` : `
+              <button
+                type="button"
+                onclick="toggleAgentVerification('${agent.whatsapp}', '${agent.agentName.replace(/'/g, "\\'")}', '${agent.city.replace(/'/g, "\\'")}', true)"
+                class="px-3.5 py-2 rounded-xl bg-blue-800 hover:bg-blue-900 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-sm transition-colors"
+              >
+                <i data-lucide="badge-check" class="w-4 h-4"></i>
+                <span>Verifikasi Agen</span>
+              </button>
+            `}
+          </div>
+        </div>
+      `).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    async function addManualVerifiedAgent(event) {
+      event.preventDefault();
+      const name = document.getElementById('new-agent-name').value.trim();
+      const rawWa = document.getElementById('new-agent-wa').value.trim();
+      const city = document.getElementById('new-agent-city').value.trim() || 'Indonesia';
+      const cleanWa = normalizeWaNumber(rawWa);
+
+      await toggleAgentVerification(cleanWa, name, city, true);
+      document.getElementById('new-agent-name').value = '';
+      document.getElementById('new-agent-wa').value = '';
+      document.getElementById('new-agent-city').value = '';
+    }
+
+    async function toggleAgentVerification(whatsapp, agentName, city, setVerified) {
+      const cleanWa = normalizeWaNumber(whatsapp);
+      const record = {
+        whatsapp: cleanWa,
+        agent_name: agentName || 'Agen Terverifikasi',
+        city: city || 'Indonesia',
+        is_verified: Boolean(setVerified),
+        verified_at: new Date().toISOString()
+      };
+
+      verifiedAgentsMap.set(cleanWa, record);
+      localStorage.setItem(VERIFIED_AGENTS_STORAGE_KEY, JSON.stringify(Array.from(verifiedAgentsMap.values())));
+
+      // Update status verified pada seluruh iklan milik nomor WhatsApp tersebut di memori lokal
+      adsState.forEach(ad => {
+        if (normalizeWaNumber(ad.whatsapp) === cleanWa) {
+          ad.verified = Boolean(setVerified);
+        }
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(adsState));
+
+      if (supabaseClient) {
+        try {
+          const { error: upsertErr } = await supabaseClient
+            .from('verified_agents')
+            .upsert([record], { onConflict: 'whatsapp' });
+          if (upsertErr) throw upsertErr;
+
+          // Sematkan/cabut lencana verified pada seluruh iklan milik WhatsApp tersebut di tabel ads
+          const matchingIds = adsState
+            .filter(ad => normalizeWaNumber(ad.whatsapp) === cleanWa)
+            .map(ad => ad.id);
+
+          if (matchingIds.length > 0) {
+            await supabaseClient
+              .from('ads')
+              .update({ verified: Boolean(setVerified) })
+              .in('id', matchingIds);
+          }
+        } catch (err) {
+          showToast('Gagal sinkron ke Supabase (pastikan tabel verified_agents sudah dibuat): ' + err.message, 'warning');
+          return;
+        }
+      }
+
+      renderAdminKpi();
+      renderAdsModerationList();
+      renderVerifiedAgentsList();
+      showToast(
+        setVerified
+          ? `Lencana biru AGEN TERVERIFIKASI disematkan untuk +${cleanWa} (${agentName})!`
+          : `Status verifikasi agen +${cleanWa} telah dicabut.`,
+        setVerified ? 'success' : 'info'
+      );
+    }
+
+    // =========================================================================
+    // 6. SIMULASI PENDAPATAN & GENERATOR SEO JSON-LD
+    // =========================================================================
+    function updateProfitSimulator() {
+      const dailyVisitors = Number(document.getElementById('sim-visitors').value);
+      const upgradeRate = Number(document.getElementById('sim-upgrade-rate').value);
+      const avgBoostPrice = Number(document.getElementById('sim-price').value);
+      const rpmAdsense = Number(document.getElementById('sim-rpm').value);
+
+      document.getElementById('sim-visitors-val').textContent = `${dailyVisitors.toLocaleString('id-ID')} / hari`;
+      document.getElementById('sim-upgrade-rate-val').textContent = `${upgradeRate.toFixed(1)}%`;
+      document.getElementById('sim-price-val').textContent = formatRupiah(avgBoostPrice);
+      document.getElementById('sim-rpm-val').textContent = formatRupiah(rpmAdsense);
+
+      const monthlyVisitors = dailyVisitors * 30;
+      const monthlyPageviews = Math.round(monthlyVisitors * 3.5);
+      const monthlyNewAds = Math.round(monthlyVisitors * 0.03);
+      const paidUpgrades = Math.round(monthlyNewAds * (upgradeRate / 100));
+
+      const revBoost = paidUpgrades * avgBoostPrice;
+      const revAds = Math.round((monthlyPageviews / 1000) * rpmAdsense);
+      const revAffiliate = Math.round(monthlyVisitors * 0.0035 * 3500);
+      const totalRev = revBoost + revAds + revAffiliate;
+
+      document.getElementById('sim-total-revenue').textContent = formatRupiah(totalRev);
+      document.getElementById('sim-monthly-stats').textContent =
+        `Dari ${monthlyVisitors.toLocaleString('id-ID')} pengunjung & ${monthlyPageviews.toLocaleString('id-ID')} pageviews/bulan (${paidUpgrades.toLocaleString('id-ID')} transaksi paket berbayar)`;
+
+      document.getElementById('sim-rev-boost').textContent = formatRupiah(revBoost);
+      document.getElementById('sim-rev-ads').textContent = formatRupiah(revAds);
+      document.getElementById('sim-rev-aff').textContent = formatRupiah(revAffiliate);
+
+      const safeTotal = Math.max(1, totalRev);
+      document.getElementById('bar-rev-boost').style.width = `${Math.round((revBoost / safeTotal) * 100)}%`;
+      document.getElementById('bar-rev-ads').style.width = `${Math.round((revAds / safeTotal) * 100)}%`;
+      document.getElementById('bar-rev-aff').style.width = `${Math.round((revAffiliate / safeTotal) * 100)}%`;
+    }
+
+    function populateSeoSelector() {
+      const selector = document.getElementById('seo-ad-selector');
+      if (!selector || adsState.length === 0) return;
+      selector.innerHTML = adsState.map(ad => `<option value="${ad.id}">[${ad.city}] ${ad.title}</option>`).join('');
+      renderSeoInspector(adsState[0].id);
+    }
+
+    function renderSeoInspector(adId) {
+      const ad = adsState.find(item => String(item.id) === String(adId)) || adsState[0];
+      if (!ad) return;
+
+      const baseOrigin = window.location.protocol.startsWith('http') ? window.location.origin : 'https://nusaiklan.id';
+      const canonicalUrl = `${baseOrigin}/#/iklan/${slugify(ad.city)}/${slugify(ad.category)}/${slugify(ad.title)}-${ad.id}`;
+      const seoTitle = `${ad.title} - ${ad.city} | ${SITE_CONFIG.siteName}`;
+      const metaDesc = `${ad.title} di ${ad.city} harga ${formatRupiah(ad.price)}. ${ad.description.slice(0, 95)}... Hubungi ${ad.seller} via WhatsApp.`;
+
+      document.getElementById('serp-breadcrumb').textContent = `${baseOrigin} › iklan › ${slugify(ad.city)} › ${slugify(ad.category)}`;
+      document.getElementById('serp-title').textContent = seoTitle;
+      document.getElementById('serp-rich-meta').textContent = `${formatRupiah(ad.price)} • Tersedia • Lokasi: ${ad.city} (${ad.category})`;
+      document.getElementById('serp-description').textContent = metaDesc;
+      document.getElementById('seo-canonical-url').textContent = canonicalUrl;
+
+      const schemaObject = {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": ad.title,
+        "image": [ad.image],
+        "description": ad.description,
+        "category": ad.category,
+        "offers": {
+          "@type": "Offer",
+          "url": canonicalUrl,
+          "priceCurrency": "IDR",
+          "price": ad.price,
+          "availability": "https://schema.org/InStock",
+          "seller": { "@type": "Person", "name": ad.seller }
+        }
+      };
+
+      document.getElementById('seo-json-ld-output').textContent = JSON.stringify(schemaObject, null, 2);
+    }
+
+    function copySchemaCode() {
+      const text = document.getElementById('seo-json-ld-output').textContent;
+      navigator.clipboard?.writeText(text);
+      showToast('Kode JSON-LD berhasil disalin!', 'success');
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      await checkAdminAuthSession();
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
